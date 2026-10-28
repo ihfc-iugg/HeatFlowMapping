@@ -1,5 +1,4 @@
 <script setup>
-import { ref } from 'vue'
 import { useSpatialFilterStore } from '../stores/spatialFilter'
 
 const spatialfilter = useSpatialFilterStore()

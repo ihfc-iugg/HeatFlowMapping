@@ -1,5 +1,4 @@
 <script setup>
-import { watch } from 'vue'
 import AccordionItem from '@/shared/components/AccordionItem.vue'
 import Card from '@/shared/components/Card.vue'
 import NavBarButtonGroup from './NavBarButtonGroup.vue'
@@ -8,13 +7,6 @@ import InfoCardBody from './InfoCardBody.vue'
 import { useSpatialFilterStore } from '../stores/spatialFilter.js'
 
 const spatialfilter = useSpatialFilterStore()
-
-// watch(
-//   () => spatialfilter.filterObject,
-//   () => {
-//     console.log('checke')
-//   }
-// )
 </script>
 
 <template>

@@ -4,6 +4,7 @@ import { useApplicationStore } from '@/core/stores/app'
 import BoundingBoxSVG from '@/shared/assets/icons/bounding-box-circles-bootstrap.svg'
 import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
+import { removePrevious, getFeature } from '../service'
 
 const spatialFilter = useSpatialFilterStore()
 const app = useApplicationStore()
@@ -21,50 +22,14 @@ function onDelete() {
 
 /**
  * @description
- * @param id
- * @param features
+ * @param {String} id
+ * @param {Array} features
  */
 function onFinish(id, features) {
   app.spatialFilter[spatialFilter.uuid].feature = getFeature(id, features)
   app.spatialFilter[spatialFilter.uuid].expression = spatialFilter.writeFilterExpression(
     app.spatialFilter[spatialFilter.uuid].feature
   )
-}
-
-/**
- * @description
- * @param {String} id
- * @param {Array} features
- */
-function removePrevious(id, features) {
-  if (!Array.isArray(features)) {
-    return
-  }
-  let idsToRemove = []
-  for (const feature of features) {
-    if ((feature.id != id) & (feature.geometry.type === 'Polygon')) {
-      console.log(feature.geometry.type)
-      idsToRemove.push(feature.id)
-    }
-  }
-  app.draw.removeFeatures(idsToRemove)
-}
-
-/**
- * @description
- * @param {String} id
- * @param {Array} features
- */
-function getFeature(id, features) {
-  if (!Array.isArray(features)) {
-    return
-  }
-  for (const feature of features) {
-    const type = feature.geometry.type
-    if (feature.id == id && type == 'Polygon') {
-      return feature
-    }
-  }
 }
 
 /**
@@ -76,7 +41,7 @@ app.draw.on('finish', (id, context) => {
   const feature = features.filter((feature) => feature.id === id)[0]
   if (feature.geometry.type === 'Polygon') {
     if (context.action === 'draw') {
-      removePrevious(id, features)
+      removePrevious(id, features, app.draw)
       spatialFilter.setDrawID(id)
       onFinish(id, features)
       app.draw.setMode('select')

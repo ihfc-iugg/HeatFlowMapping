@@ -1,16 +1,15 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useApplicationStore } from '@/core/stores/app'
 import { v4 as uuidv4 } from 'uuid'
 
 export const useSpatialFilterStore = defineStore('Spatial filter', () => {
   const app = useApplicationStore()
   const activeTab = ref('toolbox') // defualt value
-  // const polygon = ref(null)
   const uuid = ref(uuidv4())
 
   /**
-   *
+   * @description
    */
   function addFilterObject() {
     if (app.spatialFilter[uuid.value]) {
@@ -24,7 +23,7 @@ export const useSpatialFilterStore = defineStore('Spatial filter', () => {
   }
 
   /**
-   *
+   * @description
    * @returns
    */
   function resetFilterObject() {
@@ -33,6 +32,11 @@ export const useSpatialFilterStore = defineStore('Spatial filter', () => {
     app.spatialFilter[uuid.value].expression = null
   }
 
+  /**
+   * @description
+   * @param {*} id
+   * @returns
+   */
   function setDrawID(id) {
     if (app.spatialFilter[uuid]) {
       return console.log('no spatial filter set')
@@ -52,23 +56,6 @@ export const useSpatialFilterStore = defineStore('Spatial filter', () => {
 
     return expression
   }
-
-  // /**
-  //  * @description adds a new filter to the filters object.
-  //  * @param {String} filterId
-  //  * @param {String} category - 'attributeFilter' or 'locationFilter'
-  //  */
-  // function addFilterObject() {
-  //   if (!app.filter[uuid.value]) {
-  //     app.filter[uuid.value] = {
-  //       drawId: null,
-  //       feature: null, // default value
-  //       expression: null
-  //     }
-  //   } else {
-  //     delete app.filter[uuid.value]
-  //   }
-  // }
 
   return {
     activeTab,
