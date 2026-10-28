@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import colorbrewer from 'colorbrewer'
-import { feature } from '@turf/turf'
 
 export const useTemperatureProfileStore = defineStore('Temperature Profile store', () => {
   const selectedTab = ref('settings') // default

@@ -1,12 +1,14 @@
 <script setup>
 import { watch, useTemplateRef, defineEmits } from 'vue'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile.js'
-import InfoSVG from '@/shared/assets/icons/info-circle-bootstrap.svg'
 
 const tempProfile = useTemperatureProfileStore()
 const runBtnEl = useTemplateRef('runBtn')
 const emit = defineEmits(['runCalculation'])
 
+/**
+ * @description
+ */
 function disableRunBtn() {
   if (tempProfile.nearestPoint) {
     runBtnEl.value.disabled = false
@@ -24,6 +26,9 @@ function runCalculation() {
   emit('runCalculation')
 }
 
+/**
+ * @description
+ */
 watch(
   () => tempProfile.nearestPoint,
   () => {

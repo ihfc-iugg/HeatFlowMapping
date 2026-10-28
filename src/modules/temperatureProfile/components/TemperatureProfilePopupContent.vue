@@ -19,6 +19,9 @@ const props = defineProps({
   hasPopup: { type: Boolean, required: true }
 })
 
+/**
+ * @description
+ */
 onMounted(() => {
   if (!tempProfile.geoPoint) return
   if (tempProfilePopup.value) {
@@ -44,6 +47,9 @@ onMounted(() => {
   tempProfilePopup.value.addTo(app.map)
 })
 
+/**
+ * @description
+ */
 onUnmounted(() => {
   if (tempProfilePopup.value) {
     tempProfilePopup.value.remove()

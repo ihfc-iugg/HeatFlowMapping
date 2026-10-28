@@ -15,6 +15,13 @@ export function useBootstrapping() {
     return (qTop * dZi) / k - ((a / 1000000) * (dZi * dZi)) / (2 * k)
   }
 
+  /**
+   * @description
+   * @param {Number} qTop
+   * @param {Number} a
+   * @param {Number} dZ
+   * @returns {Number}
+   */
   function calcHeatFlowBottom(qTop, a, dZ) {
     return qTop - (a / 1000000) * dZ
   }

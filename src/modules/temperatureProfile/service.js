@@ -20,9 +20,9 @@ export function removePreviousPoints(id, features) {
 }
 
 /**
- *
- * @param point
- * @param data
+ * @description
+ * @param {Object} point
+ * @param {Object} data
  */
 export function nearestPoint(point, data) {
   const coords = point.geometry.coordinates

@@ -1,5 +1,4 @@
 <script setup>
-import { midpoint } from '@turf/turf'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile'
 
 const tempProfile = useTemperatureProfileStore()

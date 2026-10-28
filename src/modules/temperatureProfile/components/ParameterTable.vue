@@ -1,22 +1,15 @@
 <script setup>
 import { useTemperatureProfileStore } from '../stores/temperatureProfile.js'
-import { onMounted, watch, useTemplateRef } from 'vue'
+import { watch, useTemplateRef } from 'vue'
 import AddLayerBtn from './AddLayerBtn.vue'
 import RemoveLastLayerBtn from './RemoveLastLayerBtn.vue'
 
 const tempProfile = useTemperatureProfileStore()
 const dzLayersInput = useTemplateRef('dzLayersInput')
 
-// const dB = useDigitalBoreholeStore()
-
-// /**
-//  * @description if layers change (because of addition or removal of layers), the bootstrapping method is called to recalculate the T value and the chart is redrawn.
-//  */
-// watch(dB.layers, () => {
-//   dB.bootstrapping(dB.layers, dB.t0, dB.closestPointfeatures.properties.q)
-//   dB.drawChart(dB.layers, dB.t0)
-// })
-
+/**
+ * @description
+ */
 watch(
   () => tempProfile.useCrust1,
   () => {
@@ -34,7 +27,6 @@ watch(
 </script>
 
 <template>
-  <!-- <div id="customize-parameter-enabled" v-if="tempProfile.nearestPoint"> -->
   <table class="table table-borderless">
     <thead scope="col">
       <tr>
@@ -84,10 +76,6 @@ watch(
                     <mfrac>
                       <mrow><mi>m</mi></mrow>
                       <mrow><mi>k</mi></mrow>
-                      <!-- <mi>m</mi> -->
-                      <!-- <msup>
-                        <mi>k</mi>
-                      </msup> -->
                     </mfrac>
                     <mo>)</mo>
                   </mrow>
@@ -104,9 +92,7 @@ watch(
       :key="tempProfile.layers.indexOf(layer)"
       :style="{ backgroundColor: layer.color }"
     >
-      <!-- <div class="container"> -->
       <tr>
-        <!-- <CTableHeaderCell scope="row">{{ dB.layers.indexOf(layer) + 1 }}</CTableHeaderCell> -->
         <td scope="col" :style="{ backgroundColor: layer.color }">
           <div class="input-group">
             <input
@@ -149,7 +135,6 @@ watch(
           {{ layer.layerType }}
         </td>
       </tr>
-      <!-- </div> -->
     </tbody>
   </table>
   <div v-if="!tempProfile.useCrust1" class="row justify-content-md-center">
@@ -160,5 +145,4 @@ watch(
       <RemoveLastLayerBtn />
     </div>
   </div>
-  <!-- </div> -->
 </template>
