@@ -1,7 +1,6 @@
 <script setup>
 import { useApplicationStore } from '@/core/stores/app'
 import { useLayerColoring } from '../composables/useLayerColoring.js'
-// import paintPropertyObserver from '@/shared/utils/observer/paintPropertyObserver'
 
 const app = useApplicationStore()
 const { applyColoringLogic } = useLayerColoring()

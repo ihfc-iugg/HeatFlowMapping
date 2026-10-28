@@ -1,6 +1,7 @@
 <script setup>
 import { defineProps, onMounted, watch } from 'vue'
 import colorbrewer from 'colorbrewer'
+
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
 
 const props = defineProps({
@@ -46,6 +47,9 @@ function handleHighlightedSchema(newSchema, rgba) {
   }
 }
 
+/**
+ * @description
+ */
 watch(
   () => dataDriven.selectedColorSchema,
   (newSchema) => {
@@ -54,6 +58,9 @@ watch(
   }
 )
 
+/**
+ * @description
+ */
 watch(
   () => props.natureOfData,
   () => {
@@ -63,6 +70,9 @@ watch(
   }
 )
 
+/**
+ * @description
+ */
 onMounted(() => {
   handleHighlightedSchema(dataDriven.selectedColorSchema, 'rgba(227,30,36,0.4)')
 })

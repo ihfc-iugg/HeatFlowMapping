@@ -32,9 +32,6 @@ export const useDataDrivenColoringStore = defineStore('Data driven coloring', ()
   const range = computed(() => {
     if (values.value) return getRange(values.value)
   })
-  // const max = computed(() => {
-  //   if (values.value) return Math.max.apply(null, values.value)
-  // })
 
   return {
     property,

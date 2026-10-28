@@ -6,7 +6,7 @@ import ApplyButton from './ApplyButton.vue'
 import AccordionItem from '@/shared/components/AccordionItem.vue'
 import SelectProperty from '@/shared/components/SelectProperty.vue'
 
-import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
+import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring.js'
 import { useApplicationStore } from '@/core/stores/app.js'
 import { watch } from 'vue'
 import { classesLength } from '@/shared/utils/ghfdb/classification.js'

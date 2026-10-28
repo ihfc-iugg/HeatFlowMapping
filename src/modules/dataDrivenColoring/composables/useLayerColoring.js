@@ -2,12 +2,22 @@ import { buildPaintProperty } from '@/shared/utils/map/styling/buildPaintProerty
 import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
 import { useApplicationStore } from '@/core/stores/app'
+import { Map } from 'maplibre-gl'
 
+/**
+ * @description
+ * @returns
+ */
 export function useLayerColoring() {
   const dataDriven = useDataDrivenColoringStore()
   const app = useApplicationStore()
 
-  function applyColoringLogic(map, paintPropertyObserver) {
+  /**
+   * @description
+   * @param {Map} map
+   * @returns {Array} paint property
+   */
+  function applyColoringLogic(map) {
     const config = {
       dataType: dataDriven.dataType,
       property: dataDriven.property,
