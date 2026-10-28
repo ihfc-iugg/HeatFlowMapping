@@ -1,30 +1,25 @@
 import { useApplicationStore } from '@/core/stores/app'
 
+/**
+ *
+ * @returns
+ */
 export function useCrossSection() {
   const app = useApplicationStore()
 
+  /**
+   *
+   * @param {Array} pointsWithinBBox
+   * @param {String} property
+   * @returns
+   */
   async function generatePlotPamareter(pointsWithinBBox, property) {
-    //   /**
-    //    * @description Draws a 2D profile chart based on the provided line and selected points.
-    //    * @param {Object} line - The line object representing the profile.
-    //    * @param {Array} selectedPnts - The points selected for the profile.
-    //    * @param {String} selectedProperty - The property to be displayed in the profile chart
-    //    */
-    //   function drawProfile(line, selectedPnts, selectedProperty) {
-    /**
-     * Pseudo Code
-     *
-     */
-
-    // const projectedPoinsts = projectingDataOnLine(line, selectedPnts)
     const alongLineDistance = pointsWithinBBox.map((pnt) => pnt.distanceAlongLine)
     const offset = pointsWithinBBox.map((pnt) => pnt.distanceToLine)
     const uncertainty = pointsWithinBBox.map((pnt) => pnt.point.properties.q_uncertainty)
     const propertyValues = pointsWithinBBox.map((pnt) => pnt.point.properties[property])
     const pntIds = pointsWithinBBox.map((pnt) => pnt.point.id)
-    // const reliefValues = relief.pointsAlongLine.features.map((pnt) => pnt.properties.elevation)
-    // const reliefDistance = relief.pointsAlongLine.features.map((pnt) => pnt.properties.distKm)
-    // Data property values
+
     const plotData = {
       x: alongLineDistance,
       y: propertyValues,
@@ -46,24 +41,7 @@ export function useCrossSection() {
       xaxis: 'x',
       yaxis: 'y1'
     }
-    // const reliefTrace = {
-    //   x: reliefDistance,
-    //   y: reliefValues, // Replace with the desired property
-    //   name: 'Relief',
-    //   type: 'scatter',
-    //   mode: 'lines+markers',
-    //   xaxis: 'x',
-    //   yaxis: 'y3', // Link this trace to the second y-axis
-    //   line: {
-    //     color: '#AAAAAA',
-    //     width: 2
-    //   },
-    //   marker: {
-    //     color: '#AAAAAA',
-    //     width: 3
-    //   }
-    // }
-    // Data vertical distance of point to line
+
     const offsetTrace = {
       x: alongLineDistance,
       y: offset,
@@ -150,9 +128,6 @@ export function useCrossSection() {
         }
       ]
     }
-    // let data = [plotData, offsetTrace]
-    // plot.value = newPlot('popupProfileChart', data, layout)
-    // console.log(plot.value)
     return [plotData, offsetTrace, layout]
   }
 

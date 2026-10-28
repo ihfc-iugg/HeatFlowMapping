@@ -14,6 +14,7 @@ import { Map } from 'maplibre-gl'
  * Order points by their distance along a line, measured from the line's
  * start to each point's nearest point on the line.
  *
+ * @description
  * @param {Object[]} allPoints  Array of GeoJSON Point features
  * @param {number[]} start      [lng, lat]
  * @param {number[]} end        [lng, lat]
@@ -45,8 +46,9 @@ export function orderPointsInBBox(allPoints, orientedBBox, lineString, options =
 }
 
 /**
- * Pull feature ids out of the corridor result objects, skipping
- * malformed entries and de-duplicating.
+ * @description Pull feature ids out of the corridor result objects, skipping malformed entries and de-duplicating.
+ * @param {Array} orderedPoints
+ * @returns {Array}
  */
 export function extractIds(orderedPoints) {
   if (!Array.isArray(orderedPoints)) return []

@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { point, bearing as bearingTurfJS } from '@turf/turf'
+
 import { calculateOrientedBBox } from '@/shared/utils/geo/orientedBBox'
-import { pointsWithinPolygon, point } from '@turf/turf'
-import { bearing as bearingTurfJS } from '@turf/turf'
 import { useApplicationStore } from '@/core/stores/app'
 import { extractIds, orderPointsInBBox } from '../service'
 
@@ -75,7 +75,7 @@ export const useCrossSectionStore = defineStore('Cross Section Store', () => {
   })
 
   /**
-   *
+   * @description
    */
   function toggleHasPopup() {
     hasPopup.value = false === hasPopup.value ? true : false

@@ -2,7 +2,9 @@
 import { defineProps, ref, onMounted, onUnmounted } from 'vue'
 import { midpoint, destination, center } from '@turf/turf'
 import { newPlot } from 'plotly.js-dist'
+
 import Card from '@/shared/components/Card.vue'
+
 import { useApplicationStore } from '@/core/stores/app'
 import { useCrossSectionStore } from '../stores/crossSection'
 import { useCrossSection } from '../composables/useCrossSection.js'
