@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, useTemplateRef } from 'vue'
+import { onMounted, ref } from 'vue'
 import Card from '@/shared/components/Card.vue'
 import { useApplicationStore } from '@/core/stores/app'
 import { useFeatureInfoStore } from '../stores/featureInfoPopup'
@@ -7,9 +7,11 @@ import { useFeatureInfoStore } from '../stores/featureInfoPopup'
 const featureInfo = useFeatureInfoStore()
 const app = useApplicationStore()
 const selectedPoint = ref(null)
-const featureInfoCard = useTemplateRef('featureInfoPopup')
 const testFlag = ref(false)
 
+/**
+ * @description
+ */
 onMounted(() => {
   const featureInfoControl = app.controls.get('featureInfo')
 
