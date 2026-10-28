@@ -5,3 +5,7 @@ export const CIRCLE = Object.freeze({
     highlightColor: '#e34a33'
   }
 })
+
+export const MAP = Object.freeze({
+  divID: 'ghfdb-map'
+})

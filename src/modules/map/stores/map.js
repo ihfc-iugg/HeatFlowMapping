@@ -5,7 +5,7 @@ export const useMapStore = defineStore('map', () => {
   const map = ref(null)
 
   /**
-   *
+   * @description
    */
   function removeMap() {
     if (map.value) {

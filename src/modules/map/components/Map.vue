@@ -1,9 +1,10 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+
 import { ScaleControl, FullscreenControl, NavigationControl, GlobeControl } from 'maplibre-gl'
 import { FeatureInfoControl } from '@/shared/utils/map/controls/FeatureInfoControl.js'
 import { LegendControl } from '@/shared/utils/map/controls/LegendControl.js'
 
-import { onMounted, onUnmounted, ref } from 'vue'
 import { useMapStore } from '../stores/map.js'
 import { useApplicationStore } from '@/core/stores/app.js'
 import { initeMap } from '@/shared/utils/map/maplibregl.js'
@@ -11,13 +12,14 @@ import { createControlRegistry } from '@/shared/utils/map/controls/controlsRegis
 import { LayerControl } from 'maplibre-gl-layer-control'
 import 'maplibre-gl-layer-control/style.css'
 import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase.js'
+import { MAP } from '@/shared/constants/application.js'
 
-const mapID = ref('map1')
 const mapStore = useMapStore()
 const app = useApplicationStore()
 
+/**@description */
 onMounted(() => {
-  mapStore.map = initeMap(mapID.value)
+  mapStore.map = initeMap(MAP.divID)
 
   app.controls = createControlRegistry(mapStore.map)
   app.controls.add('scale', new ScaleControl())
@@ -52,6 +54,9 @@ onMounted(() => {
   })
 })
 
+/**
+ * @description
+ */
 onUnmounted(() => {
   mapStore.removeMap()
   app.map = null
@@ -60,7 +65,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    :id="mapID"
+    :id="MAP.divID"
     class="column map flex-grow-1"
     style="background-color: black"
     ref="mapDivID"
