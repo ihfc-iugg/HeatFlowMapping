@@ -2,7 +2,7 @@
 import Accordion from '@/shared/components/Accordion.vue'
 import BaseMaps from '@/modules/baseMaps/components/BaseMaps.vue'
 import CircleStyling from '@/modules/circleStyling/components/CircleStyling.vue'
-import DataDrivenColoring from '@/modules/dataDrivenColoring/components/DataDrivenColoring.vue'
+import DataDrivenColoring from '@/modules/dataDrivenColoring/views/DataDrivenColoring.vue'
 import LayerTree from '@/modules/layerTree/components/LayerTree.vue'
 </script>
 

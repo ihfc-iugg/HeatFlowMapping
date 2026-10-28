@@ -1,8 +1,8 @@
 <script setup>
-import SelectClassification from './SelectClassification.vue'
-import SelectNumberOfClasses from './SelectNumberOfClasses.vue'
-import SelectColorSchema from './SelectColorSchema.vue'
-import ApplyButton from './ApplyButton.vue'
+import SelectClassification from '../components/SelectClassification.vue'
+import SelectNumberOfClasses from '../components/SelectNumberOfClasses.vue'
+import SelectColorSchema from '../components/SelectColorSchema.vue'
+import ApplyButton from '../components/ApplyButton.vue'
 import AccordionItem from '@/shared/components/AccordionItem.vue'
 import SelectProperty from '@/shared/components/SelectProperty.vue'
 
