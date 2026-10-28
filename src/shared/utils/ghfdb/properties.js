@@ -1,3 +1,5 @@
+import Statistics from 'statistics.js'
+
 /**
  * @description
  * @param {String} property
@@ -125,4 +127,95 @@ export function aggregateValues(featureCollection, property) {
     }
   })
   return values
+}
+
+/**
+ * @description Sets the minimum value from the provided values.
+ * @param {Array} data
+ * @returns {Number} Minimum
+ */
+export function calcMin(data) {
+  try {
+    return Math.min.apply(null, data).toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+/**
+ * @description Sets the maximum value from the provided values.
+ * @param {Array} data
+ * @returns {Number} maximum
+ */
+export function calcMax(data) {
+  try {
+    return Math.max.apply(null, data).toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+/**
+ * @description Sets the mean value from the provided values.
+ * @param {Statistics} stats
+ * @returns {Number} mean
+ */
+export function calcMean(stats) {
+  try {
+    return stats.arithmeticMean('property').toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+/**
+ * @description Sets the standard deviation from the provided values.
+ * @param {Statistics} stats
+ * @returns {Number} standard deviation
+ */
+export function calcStd(stats) {
+  try {
+    return stats.standardDeviation('property').toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+/**
+ * @description Sets the median value from the provided values.
+ * @param {Statistics} stats
+ * @returns {Number} median
+ */
+export function calcMedian(stats) {
+  try {
+    return stats.median('property').toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+/**
+ * @description Sets the skewness from the provided values.
+ * @param {Statistics} stats
+ * @returns {Number} skewness
+ */
+export function calcSkewness(stats) {
+  try {
+    return stats.skewness('property').toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+/**
+ * @description Sets the kurtosis from the provided values.
+ * @param {Statistics} stats
+ * @returns {Number} kurtosis
+ */
+export function calcKurtosis(stats) {
+  try {
+    return stats.kurtosis('property').toFixed(2)
+  } catch (error) {
+    console.log(error)
+  }
 }

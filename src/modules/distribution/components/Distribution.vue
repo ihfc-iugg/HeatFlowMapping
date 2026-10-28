@@ -3,6 +3,7 @@ import SelectProperty from '@/shared/components/SelectProperty.vue'
 import HistogramPlot from './HistogramPlot.vue'
 import TableBodyNumericValues from './TableBodyNumericValues.vue'
 import TableBodyCountValues from './TableBodyCountValues.vue'
+
 import { useApplicationStore } from '@/core/stores/app'
 import { onMounted, watch, ref } from 'vue'
 
@@ -24,17 +25,25 @@ function handleSelection(property, dataType) {
 }
 
 /**
- *
+ * @description
+ * @param {Object} geojson
+ * @param {String} property  
  */
 function setData(geojson, property) {
   data.value = geojson.features.map((feature) => feature.properties[property])
 }
 
+/**
+ * @description
+ */
 //TODO: onMounted ändern, weil sonst lange Ladezeit
 onMounted(() => {
   setData(app.geojson, selectedProperty.value)
 })
 
+/**
+ * @description
+ */
 watch(
   () => selectedProperty.value,
   () => {

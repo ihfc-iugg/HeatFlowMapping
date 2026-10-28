@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch, defineProps } from 'vue'
+import { onMounted, ref, defineProps } from 'vue'
 import { newPlot } from 'plotly.js-dist'
 import { useApplicationStore } from '@/core/stores/app.js'
 
@@ -23,7 +23,7 @@ const domId = ref('histogramPlot')
 
 /**
  * @description Plots a histogram of the selected property values.
- * @param {Array} propertValues - The values of the selected property.
+ * @param {Array} data - The values of the selected property.
  * @param {String} property
  * @param {String} dataType
  */
@@ -64,6 +64,9 @@ function plotHistogram(data, property, dataType) {
   newPlot(domId.value, plotData, layout)
 }
 
+/**
+ * @description
+ */
 onMounted(() => {
   console.log(props)
   plotHistogram(props.data, props.property, props.dataType)
