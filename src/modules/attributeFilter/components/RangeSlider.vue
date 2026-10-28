@@ -2,6 +2,7 @@
 import { defineProps, ref, watch } from 'vue'
 import HistogramSlider from 'vue3-histogram-slider'
 import 'vue3-histogram-slider/dist/histogram-slider.css'
+import { buildFilterExpression } from '@/shared/utils/map/filter/buildFilterExpressions'
 
 const props = defineProps({
   uuid: { type: String, required: true },
@@ -40,32 +41,12 @@ function onSliderChange(event) {
   props.filterObj.values[1] = event.to
 }
 
-/**
- * @description Generates filter expression for properties of type number
- * @param {String} property
- * @param {Array} values
- * @returns {Array}
- */
-function filterExpression(property, values) {
-  const minValue = values[0]
-  const maxValue = values[1]
-
-  let filterExpression = [
-    'all',
-    ['>=', ['get', property], minValue],
-    ['<=', ['get', property], maxValue]
-  ]
-
-  return filterExpression
-}
-
 watch(
   () => props.filterObj.values,
   () => {
     const property = props.filterObj.property
     const values = props.filterObj.values
-    props.filterObj.expression = filterExpression(property, values)
-    console.log('checke wenn ändert')
+    props.filterObj.expression = buildFilterExpression(property, values)
   }
 )
 
@@ -74,7 +55,6 @@ watch(
   () => {
     sliderKey.value++ // Forces the component to be destroyed and re-created
   }
-  // { deep: true }
 )
 </script>
 

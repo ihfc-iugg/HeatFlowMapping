@@ -1,10 +1,12 @@
 <script setup>
 import { defineProps, ref, watch } from 'vue'
+
 import ButtonRemoveFilter from './ButtonRemoveFilter.vue'
 import ButtonResetValues from './ButtonResetValues.vue'
 import SelectProperty from '@/shared/components/SelectProperty.vue'
 import MultiSelectPropertyValues from './MultiSelectPropertyValues.vue'
 import RangeSlider from './RangeSlider.vue'
+
 import { useFilterStore } from '../stores/attributeFilter'
 import { useApplicationStore } from '@/core/stores/app.js'
 import {

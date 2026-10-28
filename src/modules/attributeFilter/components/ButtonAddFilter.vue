@@ -2,10 +2,6 @@
 import { useFilterStore } from '../stores/attributeFilter'
 
 const filter = useFilterStore()
-
-// function onCLick() {
-//   const uuid, filterObject = filter.createFilterObject()
-// }
 </script>
 
 <template>

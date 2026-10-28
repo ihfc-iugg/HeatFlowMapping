@@ -8,12 +8,6 @@ const props = defineProps({
 })
 
 const filter = useFilterStore()
-
-//  @click="
-//         (resetSelectedValues(filterElement),
-//         resetFilterExpression(),
-//         updateSliderRange(valueOptions[0], valueOptions[1]))
-//       "
 </script>
 
 <template>
