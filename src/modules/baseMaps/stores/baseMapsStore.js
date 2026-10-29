@@ -1,7 +1,7 @@
 import { Map } from 'maplibre-gl'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { BASEMAPS } from '@/shared/constants/externalGeoData'
+import { BASEMAPS } from '@/shared/constants/geoData'
 
 export const useBaseMapsStore = defineStore('baseMaps', () => {
   const selectedLayer = ref(BASEMAPS.open_street_map.id)

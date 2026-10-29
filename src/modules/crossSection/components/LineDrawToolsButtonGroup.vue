@@ -10,7 +10,7 @@ import { useCrossSectionStore } from '../stores/crossSection'
 import { useApplicationStore } from '@/core/stores/app'
 import { removeLayerAndSource, addLineStringLable, addOrientedBBoxToMap } from '../service'
 import { buildCasePaintProperty } from '@/shared/utils/map/styling/buildPaintProerty'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 
 const crossSection = useCrossSectionStore()
@@ -49,7 +49,7 @@ function onDelete() {
   app.draw.removeFeatures([lineStringID])
   crossSection.lineString = null
   app.map.setBearing(0)
-  app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', CIRCLE.styling.defaultColor)
+  app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', CIRCLE.styling.defaultColor)
 }
 
 /**
@@ -66,7 +66,7 @@ function onFinish(feature) {
     CIRCLE.styling.defaultColor,
     CIRCLE.styling.highlightColor
   )
-  app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', expression)
+  app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', expression)
 }
 
 /**

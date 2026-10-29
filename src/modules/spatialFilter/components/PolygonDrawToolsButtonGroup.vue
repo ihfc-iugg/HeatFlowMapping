@@ -57,59 +57,63 @@ app.draw.on('finish', (id, context) => {
 </script>
 
 <template>
-  <div
-    class="btn-group-vertical"
-    role="group"
-    aria-label="Basic radio toggle button group"
-    @click="featureInfoControl._disableFeatureInfo()"
-  >
-    <input
-      type="radio"
-      class="btn-check"
-      name="btn-radio-filter-draw-toolbox"
-      id="btnFilterradio1"
-      autocomplete="off"
-    />
-    <label
-      class="btn btn-outline-success"
-      for="btnFilterradio1"
-      title="Draw Polygon"
-      @click="(spatialFilter.addFilterObject(), app.draw.setMode('polygon'))"
-    >
-      <BoundingBoxSVG />
-    </label>
+  <div class="d-flex align-items-center">
+    <p class="flex-grow-1 mb-0">Filter points within a user-defined polygon</p>
 
-    <input
-      type="radio"
-      class="btn-check"
-      name="btn-radio-filter-draw-toolbox"
-      id="btnFilterradio2"
-      autocomplete="off"
-    />
-    <label
-      class="btn btn-outline-success"
-      for="btnFilterradio2"
-      title="Select Polygon"
-      @click="app.draw.setMode('select')"
+    <div
+      class="btn-group-vertical"
+      role="group"
+      aria-label="Basic radio toggle button group"
+      @click="featureInfoControl._disableFeatureInfo()"
     >
-      <HandIndexSVG />
-    </label>
+      <input
+        type="radio"
+        class="btn-check"
+        name="btn-radio-filter-draw-toolbox"
+        id="btnFilterradio1"
+        autocomplete="off"
+      />
+      <label
+        class="btn btn-outline-success"
+        for="btnFilterradio1"
+        title="Draw Polygon"
+        @click="(spatialFilter.addFilterObject(), app.draw.setMode('polygon'))"
+      >
+        <BoundingBoxSVG />
+      </label>
 
-    <input
-      type="radio"
-      class="btn-check"
-      name="btn-radio-filter-draw-toolbox"
-      id="btnFilterradio3"
-      autocomplete="off"
-    />
-    <label
-      class="btn btn-outline-success"
-      for="btnFilterradio3"
-      title="Delete Selected Polygon"
-      @click="onDelete()"
-    >
-      <TrashSVG />
-    </label>
+      <input
+        type="radio"
+        class="btn-check"
+        name="btn-radio-filter-draw-toolbox"
+        id="btnFilterradio2"
+        autocomplete="off"
+      />
+      <label
+        class="btn btn-outline-success"
+        for="btnFilterradio2"
+        title="Select Polygon"
+        @click="app.draw.setMode('select')"
+      >
+        <HandIndexSVG />
+      </label>
+
+      <input
+        type="radio"
+        class="btn-check"
+        name="btn-radio-filter-draw-toolbox"
+        id="btnFilterradio3"
+        autocomplete="off"
+      />
+      <label
+        class="btn btn-outline-success"
+        for="btnFilterradio3"
+        title="Delete Selected Polygon"
+        @click="onDelete()"
+      >
+        <TrashSVG />
+      </label>
+    </div>
   </div>
 </template>
 

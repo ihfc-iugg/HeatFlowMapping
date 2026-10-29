@@ -4,7 +4,7 @@ import { useCrossSectionStore } from '../stores/crossSection'
 import { removeLayerAndSource, addOrientedBBoxToMap } from '../service'
 import { useApplicationStore } from '@/core/stores/app'
 import { buildCasePaintProperty } from '@/shared/utils/map/styling/buildPaintProerty'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 
 const crossSection = useCrossSectionStore()
@@ -27,7 +27,7 @@ function onInput() {
     CIRCLE.styling.defaultColor,
     CIRCLE.styling.highlightColor
   )
-  app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', expression)
+  app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', expression)
 }
 </script>
 

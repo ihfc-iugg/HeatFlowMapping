@@ -3,7 +3,7 @@ import { defineEmits } from 'vue'
 import { useApplicationStore } from '@/core/stores/app'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile'
 import { removePreviousPoints, highlightNearestPoint, nearestPoint } from '../service'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 
 import GeoAltSVG from '@/shared/assets/icons/geo-alt-bootstrap.svg'
@@ -38,7 +38,7 @@ function onDelete() {
     tempProfile.mapBoundsSW = { lng: null, lat: null }
     tempProfile.mapBoundsNE = { lng: null, lat: null }
     tempProfile.mapCanvas = { width: null, height: null }
-    app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', CIRCLE.styling.defaultColor)
+    app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', CIRCLE.styling.defaultColor)
   }
 }
 
@@ -55,18 +55,18 @@ app.draw.on('finish', async (id, context) => {
       tempProfile.geoPoint = feature
       tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, app.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
-      app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', highlightNearesPoint)
+      app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
       app.draw.setMode('select')
     } else if (context.action === 'dragFeature') {
       tempProfile.geoPoint = feature
       tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, app.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
-      app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', highlightNearesPoint)
+      app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
     } else if (context.action === 'dragCoordinate') {
       tempProfile.geoPoint = feature
       tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, app.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
-      app.map.setPaintProperty(GHFDB.r2024.id, 'circle-color', highlightNearesPoint)
+      app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
     } else if (context.action === 'dragCoordinateResize') {
       tempProfile.geoPoint = feature
     }

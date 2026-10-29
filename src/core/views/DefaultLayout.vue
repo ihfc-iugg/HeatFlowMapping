@@ -18,7 +18,7 @@ import { useGHFDBStore } from '../stores/ghfdb.js'
 import { useDrawStore } from '../stores/draw.js'
 
 import { CIRCLE } from '@/shared/constants/application.js'
-import { SCHEMA } from '@/shared/constants/globalHeatFlowDatabase.js'
+import SCHEMA from '@/shared/constants/schema.js'
 
 const schema = useSchemaStore()
 const app = useApplicationStore()

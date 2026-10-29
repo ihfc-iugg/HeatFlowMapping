@@ -1,7 +1,7 @@
 <script setup>
 import { useBaseMapsStore } from '@/modules/baseMaps/stores/baseMapsStore.js'
 import { useApplicationStore } from '@/core/stores/app'
-import { BASEMAPS } from '@/shared/constants/externalGeoData'
+import { BASEMAPS } from '@/shared/constants/geoData'
 
 import AccordionItem from '@/shared/components/AccordionItem.vue'
 import { onMounted, watch } from 'vue'

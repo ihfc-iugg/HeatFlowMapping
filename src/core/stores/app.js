@@ -4,7 +4,7 @@ import { usePanelSwitcherStore } from '@/modules/panelSwitcher/stores/panelSwitc
 import { useSchemaStore } from './schema'
 import { useMapStore } from '@/modules/map/stores/map'
 import { useDrawStore } from './draw'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 
 export const useApplicationStore = defineStore(
   'Gloabl states related to the entire application',
@@ -36,7 +36,7 @@ export const useApplicationStore = defineStore(
         }
       }
 
-      map.value.setFilter(GHFDB.r2024.id, expression)
+      map.value.setFilter(GHFDB.R2024.id, expression)
     }
 
     watch([attributeFilter.value, spatialFilter.value], () => {

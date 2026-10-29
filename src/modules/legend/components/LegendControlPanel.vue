@@ -4,7 +4,7 @@ import { onMounted } from 'vue'
 import { useApplicationStore } from '@/core/stores/app'
 import { useLegendStore } from '../stores/legend'
 import Card from '@/shared/components/Card.vue'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 
 const app = useApplicationStore()
 const legend = useLegendStore()
@@ -14,7 +14,7 @@ onMounted(() => {
 
   legendControl.onOpen((isOpen) => {
     legend.isOpen = isOpen
-    legend.paintProperty = app.map.getPaintProperty(GHFDB.r2024.id, 'circle-color')
+    legend.paintProperty = app.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
   })
 })
 </script>

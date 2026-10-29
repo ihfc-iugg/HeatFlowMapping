@@ -4,13 +4,13 @@ import { computed, ref } from 'vue'
 import { extractProperty, parseExpression } from '@/shared/utils/map/styling/parsePaintProperty'
 import { getRange, aggregateValues } from '@/shared/utils/ghfdb/properties'
 import { useApplicationStore } from '@/core/stores/app'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 
 export const useLegendStore = defineStore('legend', () => {
   const app = useApplicationStore()
   const isOpen = ref(false)
   const paintProperty = computed(() => {
-    return app.map.getPaintProperty(GHFDB.r2024.id, 'circle-color')
+    return app.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
   })
   const selectedProperty = computed(() => {
     return extractProperty(paintProperty.value)

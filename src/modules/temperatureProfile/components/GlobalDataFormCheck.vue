@@ -2,7 +2,7 @@
 import { useTemperatureProfileStore } from '../stores/temperatureProfile'
 import AttributionBtn from '@/modules/attribution/components/AttributionBtn.vue'
 import AttributionCard from '@/modules/attribution/components/AttributionCard.vue'
-import { CRUST1, NOAA } from '@/shared/constants/externalGeoData'
+import { CRUST1, NOAA } from '@/shared/constants/geoData'
 
 const tempProfile = useTemperatureProfileStore()
 </script>

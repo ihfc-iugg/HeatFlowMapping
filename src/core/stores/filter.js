@@ -1,7 +1,7 @@
 import { Map } from 'maplibre-gl'
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 
 export const useFilterStore = defineStore('filter', () => {
   // const filterIDs = ref([]);
@@ -81,7 +81,7 @@ export const useFilterStore = defineStore('filter', () => {
   function applyFilterToMap(mapObject) {
     const expression = writeFilterExpression()
 
-    mapObject.setFilter(GHFDB.r2024.id, expression)
+    mapObject.setFilter(GHFDB.R2024.id, expression)
   }
 
   /**
@@ -111,8 +111,8 @@ export const useFilterStore = defineStore('filter', () => {
    */
   function getFilteredFeatures(mapObject) {
     let filterExpression = writeFilterExpression()
-    let queriedFeatures = mapObject.querySourceFeatures(GHFDB.r2024.id, {
-      sourceLayer: GHFDB.r2024.id,
+    let queriedFeatures = mapObject.querySourceFeatures(GHFDB.R2024.id, {
+      sourceLayer: GHFDB.R2024.id,
       filter: filterExpression
     })
     const uniqueFeatures = getUniqueFeatures(queriedFeatures, 'ID')

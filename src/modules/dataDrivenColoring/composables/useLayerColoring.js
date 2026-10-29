@@ -1,5 +1,5 @@
 import { buildPaintProperty } from '@/shared/utils/map/styling/buildPaintProerty'
-import { GHFDB } from '@/shared/constants/globalHeatFlowDatabase'
+import { GHFDB } from '@/shared/constants/geoData'
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
 import { useApplicationStore } from '@/core/stores/app'
 import { Map } from 'maplibre-gl'
@@ -40,7 +40,7 @@ export function useLayerColoring() {
       return null
     }
 
-    map.setPaintProperty(GHFDB.r2024.id, 'circle-color', paintProperty)
+    map.setPaintProperty(GHFDB.R2024.id, 'circle-color', paintProperty)
     // paintPropertyObserver.notify(paintProperty)
 
     return paintProperty

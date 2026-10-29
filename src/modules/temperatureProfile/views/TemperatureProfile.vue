@@ -12,7 +12,7 @@ import RunCalculationBtn from '../components/RunCalculationBtn.vue'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile.js'
 import { useWMS } from '@/shared/composables/useWMS.js'
 import { useBootstrapping } from '../composables/useBootstrapping.js'
-import { CRUST1 } from '@/shared/constants/externalGeoData.js'
+import { CRUST1 } from '@/shared/constants/geoData.js'
 import { COLORS } from '@/shared/constants/temperatureProfile.js'
 
 const { getFeatureInfo } = useWMS()
