@@ -36,8 +36,8 @@ export const BASEMAPS = Object.freeze({
     layerType: 'raster',
     paint: {},
     layout: { visibility: 'visible' },
-    attribution: '&copy; OpenStreetMap Contributors',
-    cardImage: 'https://a.tile.openstreetmap.org/0/0/0.png'
+    attribution: '&copy; OpenStreetMap Contributors'
+    // cardImage: 'https://a.tile.openstreetmap.org/0/0/0.png'
   },
   OTM: {
     id: 'OTM',
@@ -48,8 +48,8 @@ export const BASEMAPS = Object.freeze({
     paint: {},
     layout: { visibility: 'none' },
     attribution:
-      "Kartendaten: <a href='https://openstreetmap.org/copyright'>© OpenStreetMap-Mitwirkende</a>, <a href='http://viewfinderpanoramas.org/'>SRTM</a> | Kartendarstellung: <a href='https://opentopomap.org/'>© OpenTopoMap</a> <a href='https://creativecommons.org/licenses/by-sa/3.0/'>CC-BY-SA</a>",
-    cardImage: 'https://a.tile.opentopomap.org/0/0/0.png'
+      "Kartendaten: <a href='https://openstreetmap.org/copyright'>© OpenStreetMap-Mitwirkende</a>, <a href='http://viewfinderpanoramas.org/'>SRTM</a> | Kartendarstellung: <a href='https://opentopomap.org/'>© OpenTopoMap</a> <a href='https://creativecommons.org/licenses/by-sa/3.0/'>CC-BY-SA</a>"
+    // cardImage: 'https://a.tile.opentopomap.org/0/0/0.png'
   },
   BATHYMETRY: {
     id: 'BATHYMETRY',
@@ -60,9 +60,9 @@ export const BASEMAPS = Object.freeze({
     paint: {},
     layout: { visibility: 'none' },
     attribution:
-      "Map tiles by <a href='https://ecat.ga.gov.au/geonetwork/srv/api/records/62030aca-329d-44b2-8b36-c74a5ac1f574'>World Bathymetry Base Map WMTS</a>, <a href='https://creativecommons.org/licenses/'>CC BY 4.0</a>",
-    cardImage:
-      'https://services.ga.gov.au/gis/rest/services/World_Bathymetry_Base_Map/MapServer/WMTS/tile/1.0.0/World_Bathymetry_Base_Map/default/default028mm/0/0/0.png'
+      "Map tiles by <a href='https://ecat.ga.gov.au/geonetwork/srv/api/records/62030aca-329d-44b2-8b36-c74a5ac1f574'>World Bathymetry Base Map WMTS</a>, <a href='https://creativecommons.org/licenses/'>CC BY 4.0</a>"
+    // cardImage:
+    //   'https://services.ga.gov.au/gis/rest/services/World_Bathymetry_Base_Map/MapServer/WMTS/tile/1.0.0/World_Bathymetry_Base_Map/default/default028mm/0/0/0.png'
   },
   ESRI_PHYSICAL: {
     id: 'ESRIPHYSICAL',
@@ -72,9 +72,9 @@ export const BASEMAPS = Object.freeze({
     layerType: 'raster',
     paint: {},
     layout: { visibility: 'none' },
-    attribution: 'Tiles &copy; Esri &mdash; Source: US National Park Service',
-    cardImage:
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/0/0/0.png'
+    attribution: 'Tiles &copy; Esri &mdash; Source: US National Park Service'
+    // cardImage:
+    //   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/0/0/0.png'
   },
   ESRI_IMAGERY: {
     id: 'ESRI_IMAGERY',
@@ -85,9 +85,9 @@ export const BASEMAPS = Object.freeze({
     paint: {},
     layout: { visibility: 'none' },
     attribution:
-      'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
-    cardImage:
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/0/0/0.png'
+      'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+    // cardImage:
+    //   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/0/0/0.png'
   },
   ESRI_OCEAN: {
     id: 'ESRI_OCEAN',
@@ -98,9 +98,9 @@ export const BASEMAPS = Object.freeze({
     paint: {},
     layout: { visibility: 'none' },
     attribution:
-      'Tiles &copy; Esri &mdash; Sources: GEBCO, NOAA, CHS, OSU, UNH, CSUMB, National Geographic, DeLorme, NAVTEQ, and Esri',
-    cardImage:
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/0/0/0.png'
+      'Tiles &copy; Esri &mdash; Sources: GEBCO, NOAA, CHS, OSU, UNH, CSUMB, National Geographic, DeLorme, NAVTEQ, and Esri'
+    // cardImage:
+    //   'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/0/0/0.png'
   },
   WORLD_LIGHT_GRAY: {
     id: ' WORLD_LIGHT_GRAY',
@@ -111,9 +111,9 @@ export const BASEMAPS = Object.freeze({
     paint: {},
     layout: { visibility: 'none' },
     attribution:
-      'Sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS User Community',
-    cardImage:
-      'https://server.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/0/0/0.png'
+      'Sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS User Community'
+    // cardImage:
+    //   'https://server.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/0/0/0.png'
   },
   BLUEMARBEL: {
     id: 'BLUEMARBEL',
@@ -124,9 +124,9 @@ export const BASEMAPS = Object.freeze({
     layerType: 'raster',
     paint: {},
     layout: { visibility: 'none' },
-    attribution: 'Reto Stöckli, NASA Earth Observatory / Goddard Space Flight Center (GSFC)',
-    cardImage:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:basemap_bluemarble/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png'
+    attribution: 'Reto Stöckli, NASA Earth Observatory / Goddard Space Flight Center (GSFC)'
+    // cardImage:
+    //   'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:basemap_bluemarble/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png'
     // 'https://server.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/0/0/0.png',
   }
 })
