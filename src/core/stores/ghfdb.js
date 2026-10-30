@@ -7,6 +7,7 @@ import Papa from 'papaparse'
 import { Map } from 'maplibre-gl'
 import { useIndexDB } from '@/shared/composables/useIndexDB'
 import { GHFDB } from '@/shared/constants/geoData'
+import { SCHEMA } from '@/shared/constants/schema'
 
 const { getData, saveData, removeData } = useIndexDB()
 
@@ -109,7 +110,7 @@ export const useGHFDBStore = defineStore('global heat flow database', () => {
         // indexDB.hasGHFDB = false
         const strValues = await getGhfdbFromAPI(GHFDB.R2024.url)
         const json = await csv2JSON(strValues)
-        geojson = json2GeoJSON(json.data, GHFDB.R2024.parentProperties)
+        geojson = json2GeoJSON(json.data, SCHEMA.R2024.parentProperties)
         saveData('ghfdbDatabase', 'ghfdbStore', {
           id: GHFDB.R2024.id,
           release: GHFDB.R2024.release, // store version of release to query if data in DB is up to date
@@ -139,13 +140,16 @@ export const useGHFDBStore = defineStore('global heat flow database', () => {
    * @param {Number} circleRadius
    */
   async function addGhfdbToMap(map, ghfdb, circleColor, circleRadius) {
+    console.log(ghfdb)
+
     map.addSource(GHFDB.R2024.id, {
       type: GHFDB.R2024.sourceType,
-      data: ghfdb
+      data: ghfdb,
+      attribution: GHFDB.R2024.attribution
     })
 
     map.addLayer({
-      id: GHFDB.r2024.id,
+      id: GHFDB.R2024.id,
       type: GHFDB.R2024.layerType,
       source: GHFDB.R2024.id,
       paint: {

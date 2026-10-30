@@ -18,7 +18,7 @@ import { useGHFDBStore } from '../stores/ghfdb.js'
 import { useDrawStore } from '../stores/draw.js'
 
 import { CIRCLE } from '@/shared/constants/application.js'
-import SCHEMA from '@/shared/constants/schema.js'
+import { SCHEMA } from '@/shared/constants/schema.js'
 
 const schema = useSchemaStore()
 const app = useApplicationStore()
@@ -27,6 +27,7 @@ const draw = useDrawStore()
 
 onMounted(async () => {
   app.geojson = await ghfdb.initData()
+  // app.map.on('load', () => {
   ghfdb.addGhfdbToMap(
     app.map,
     app.geojson,
@@ -34,8 +35,9 @@ onMounted(async () => {
     CIRCLE.styling.defaultRadius
   )
   draw.setDraw(app.map)
+  // })
 
-  await schema.fetchDataSchema(SCHEMA.r2024.url)
+  await schema.fetchDataSchema(SCHEMA.R2024.url)
 })
 </script>
 
@@ -47,7 +49,7 @@ onMounted(async () => {
     <PanelSwitcherButtonGroup />
     <LegendControlPanel />
     <Offcanvase v-if="app.selectedPanel">
-      <LayerPanelLayout v-if="app.selectedPanel.id == 'layers'" />
+      <!-- <LayerPanelLayout v-if="app.selectedPanel.id == 'layers'" /> -->
       <FilterPanelLayout v-if="app.selectedPanel.id == 'filter'" />
       <StatisticsPanelLayout v-if="app.selectedPanel.id == 'statistics'" />
       <AnalysisPanelLayout v-if="app.selectedPanel.id == 'analysis'" />
