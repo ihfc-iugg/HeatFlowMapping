@@ -4,11 +4,6 @@ import StatisticsSVG from '@/shared/assets/icons/bar-chart-bootstrap.svg'
 import AnalysisSVG from '@/shared/assets/icons/clipboard2-pulse-bootstrap.svg'
 
 export const PANEL_THEMES = Object.freeze({
-  layers: {
-    id: 'layers',
-    title: 'Layers',
-    svg: LayerSVG
-  },
   filter: {
     id: 'filter',
     title: 'Filter',
@@ -24,4 +19,9 @@ export const PANEL_THEMES = Object.freeze({
     title: 'Analysis',
     svg: AnalysisSVG
   }
+  // layers: {
+  //   id: 'layers',
+  //   title: 'Layers',
+  //   svg: LayerSVG
+  // }
 })

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { PANEL_THEMES } from '@/shared/constants/panelThemes'
 
 export const usePanelSwitcherStore = defineStore('navigation bar', () => {
-  const selected = ref(PANEL_THEMES.layers)
+  const selected = ref(PANEL_THEMES.filter)
 
   return {
     selected

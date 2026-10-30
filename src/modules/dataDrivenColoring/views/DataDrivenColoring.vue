@@ -40,7 +40,7 @@ watch(
 </script>
 
 <template>
-  <AccordionItem title="Data Driven Coloring" id="dataDrivenColoring">
+  <AccordionItem title="Spatial Distribution" id="dataDrivenColoring">
     <SelectProperty @select="handleSelection" class="p-1 mb-1" />
     <SelectClassification v-if="dataDriven.dataType == 'number'" class="p-1 mb-1" />
     <SelectNumberOfClasses v-if="dataDriven.dataType == 'number'" class="p-1 mb-1" />
