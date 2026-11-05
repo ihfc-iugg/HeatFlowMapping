@@ -9,7 +9,7 @@ import { useApplicationStore } from '@/core/stores/app'
 import { useCrossSectionStore } from '../stores/crossSection'
 import { useCrossSection } from '../composables/useCrossSection.js'
 import { calculateZoomDelta } from '../service'
-import { generatePopup } from '@/shared/utils/map/maplibregl'
+import { generatePopup } from '@/shared/services/map/maplibregl'
 
 const { generatePlotPamareter } = useCrossSection()
 

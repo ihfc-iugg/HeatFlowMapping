@@ -9,7 +9,7 @@ import SelectProperty from '@/shared/components/SelectProperty.vue'
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring.js'
 import { useApplicationStore } from '@/core/stores/app.js'
 import { watch } from 'vue'
-import { classesLength } from '@/shared/utils/ghfdb/classification.js'
+import { classesLength } from '@/shared/services/ghfdb/classification.js'
 
 const dataDriven = useDataDrivenColoringStore()
 const app = useApplicationStore()

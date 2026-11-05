@@ -9,7 +9,7 @@ import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 import { useCrossSectionStore } from '../stores/crossSection'
 import { useApplicationStore } from '@/core/stores/app'
 import { removeLayerAndSource, addLineStringLable, addOrientedBBoxToMap } from '../service'
-import { buildCasePaintProperty } from '@/shared/utils/map/styling/buildPaintProerty'
+import { buildCasePaintProperty } from '@/shared/services/map/styling/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 

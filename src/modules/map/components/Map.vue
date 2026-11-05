@@ -2,18 +2,20 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 
 import { ScaleControl, FullscreenControl, NavigationControl, GlobeControl } from 'maplibre-gl'
-import { FeatureInfoControl } from '@/shared/utils/map/controls/FeatureInfoControl.js'
-import { LegendControl } from '@/shared/utils/map/controls/LegendControl.js'
+import { FeatureInfoControl } from '@/shared/services/map/controls/FeatureInfoControl.js'
+import { LegendControl } from '@/shared/services/map/controls/LegendControl.js'
 
 import { useMapStore } from '../stores/map.js'
 import { useApplicationStore } from '@/core/stores/app.js'
-import { initMap } from '@/shared/utils/map/maplibregl.js'
-import { createControlRegistry } from '@/shared/utils/map/controls/controlsRegistry.js'
+import { initMap } from '@/shared/services/map/maplibregl.js'
+import { createControlRegistry } from '@/shared/services/map/controls/controlsRegistry.js'
 import { LayerControl } from 'maplibre-gl-layer-control'
 import 'maplibre-gl-layer-control/style.css'
 import { GHFDB } from '@/shared/constants/geoData.js'
 import { MAP } from '@/shared/constants/application.js'
-import { createWHFDBAdapter } from '@/shared/utils/map/controls/layerControlSetUp.js'
+import { createWHFDBAdapter } from '@/shared/services/map/controls/layerControlSetUp.js'
+import { createLayerRegistry } from '@/shared/services/map/layerRegistry.js'
+import { BASEMAPS } from '@/shared/constants/geoData.js'
 
 const mapStore = useMapStore()
 const app = useApplicationStore()

@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
-import { extractProperty, parseExpression } from '@/shared/utils/map/styling/parsePaintProperty'
-import { getRange, aggregateValues } from '@/shared/utils/ghfdb/properties'
+import { extractProperty, parseExpression } from '@/shared/services/map/styling/parsePaintProperty'
+import { getRange, aggregateValues } from '@/shared/services/ghfdb/properties'
 import { useApplicationStore } from '@/core/stores/app'
 import { GHFDB } from '@/shared/constants/geoData'
 

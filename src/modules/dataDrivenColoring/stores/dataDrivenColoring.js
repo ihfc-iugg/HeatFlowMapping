@@ -5,9 +5,9 @@ import colorbrewer from 'colorbrewer'
 
 // stores composables
 import { useColorbrewer } from '../composables/useColorbrewer'
-import { aggregateValues } from '@/shared/utils/ghfdb/properties'
+import { aggregateValues } from '@/shared/services/ghfdb/properties'
 import { useApplicationStore } from '@/core/stores/app'
-import { getRange } from '@/shared/utils/ghfdb/properties'
+import { getRange } from '@/shared/services/ghfdb/properties'
 
 // constants
 import { CLASSIFIER } from '@/shared/constants/classificationMethods'

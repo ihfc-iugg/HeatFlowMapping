@@ -7,7 +7,7 @@ import RemoveLastLayerBtn from './RemoveLastLayerBtn.vue'
 import { useApplicationStore } from '@/core/stores/app.js'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile'
 import { useTemperatureProfile } from '../composables/useTemperatureProfile.js'
-import { generatePopup } from '@/shared/utils/map/maplibregl.js'
+import { generatePopup } from '@/shared/services/map/maplibregl.js'
 
 const { generatePlotPamareter } = useTemperatureProfile()
 

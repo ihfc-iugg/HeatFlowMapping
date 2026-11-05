@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { computed } from 'vue'
 import { v4 as uuidv4 } from 'uuid'
 import { useApplicationStore } from '@/core/stores/app'
-import { getRange, getNumberValues } from '@/shared/utils/ghfdb/properties'
+import { getRange, getNumberValues } from '@/shared/services/ghfdb/properties'
 
 export const useFilterStore = defineStore('filter', () => {
   const app = useApplicationStore()

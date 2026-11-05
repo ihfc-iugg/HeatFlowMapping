@@ -14,7 +14,7 @@ import {
   getBooleanValues,
   getRange,
   getNumberValues
-} from '@/shared/utils/ghfdb/properties.js'
+} from '@/shared/services/ghfdb/properties.js'
 
 const filter = useFilterStore()
 const app = useApplicationStore()

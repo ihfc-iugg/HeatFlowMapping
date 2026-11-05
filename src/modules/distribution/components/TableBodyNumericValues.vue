@@ -10,7 +10,7 @@ import {
   calcMedian,
   calcSkewness,
   calcStd
-} from '@/shared/utils/ghfdb/properties'
+} from '@/shared/services/ghfdb/properties'
 
 const props = defineProps({
   data: {

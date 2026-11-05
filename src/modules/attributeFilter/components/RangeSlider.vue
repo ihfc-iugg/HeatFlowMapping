@@ -2,7 +2,7 @@
 import { defineProps, ref, watch } from 'vue'
 import HistogramSlider from 'vue3-histogram-slider'
 import 'vue3-histogram-slider/dist/histogram-slider.css'
-import { buildFilterExpression } from '@/shared/utils/map/filter/buildFilterExpressions'
+import { buildFilterExpression } from '@/shared/services/map/filter/buildFilterExpressions'
 
 const props = defineProps({
   uuid: { type: String, required: true },

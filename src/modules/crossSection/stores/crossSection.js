@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { point, bearing as bearingTurfJS } from '@turf/turf'
 
-import { calculateOrientedBBox } from '@/shared/utils/geo/orientedBBox'
+import { calculateOrientedBBox } from '@/shared/services/geo/orientedBBox'
 import { useApplicationStore } from '@/core/stores/app'
 import { extractIds, orderPointsInBBox } from '../service'
 

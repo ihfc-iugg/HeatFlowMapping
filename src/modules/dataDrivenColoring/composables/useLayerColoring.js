@@ -1,4 +1,4 @@
-import { buildPaintProperty } from '@/shared/utils/map/styling/buildPaintProerty'
+import { buildPaintProperty } from '@/shared/services/map/styling/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
 import { useApplicationStore } from '@/core/stores/app'
