@@ -7,8 +7,6 @@ import SpatialFilter from '@/modules/spatialFilter/components/SpatialFilter.vue'
 <template>
   <Accordion accordionId="attribute-filter-accordion">
     <AttributeFilter />
-  </Accordion>
-  <Accordion accordionId="spatial-filter-accordion">
     <SpatialFilter />
   </Accordion>
 </template>

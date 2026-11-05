@@ -9,12 +9,8 @@ import { KeepAlive } from 'vue'
 <template>
   <KeepAlive>
     <Accordion accordionId="statistics-accordion">
-      <!-- <AccordionItem title="Spatial Distribution" id="spatial-distribution-statistics"> -->
       <DataDrivenColoring />
-      <!-- </AccordionItem> -->
-      <AccordionItem title="Distribution" id="distribution-statistics">
-        <Distribution />
-      </AccordionItem>
+      <Distribution />
     </Accordion>
   </KeepAlive>
 </template>

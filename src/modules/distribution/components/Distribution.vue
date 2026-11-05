@@ -1,4 +1,5 @@
 <script setup>
+import AccordionItem from '@/shared/components/AccordionItem.vue'
 import SelectProperty from '@/shared/components/SelectProperty.vue'
 import HistogramPlot from './HistogramPlot.vue'
 import TableBodyNumericValues from './TableBodyNumericValues.vue'
@@ -53,22 +54,24 @@ watch(
 </script>
 
 <template>
-  <SelectProperty @select="handleSelection" />
-  <HistogramPlot
-    v-if="data"
-    :key="histogramPlot"
-    :data="data"
-    :property="selectedProperty"
-    :data-type="propertyDataType"
-  />
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">Measure</th>
-        <th scope="col">Values</th>
-      </tr>
-    </thead>
-    <TableBodyNumericValues v-if="data && propertyDataType === 'number'" :data="data" />
-    <TableBodyCountValues v-if="data" :data="data" />
-  </table>
+  <AccordionItem title="Distribution" id="distribution-statistics">
+    <SelectProperty @select="handleSelection" />
+    <HistogramPlot
+      v-if="data"
+      :key="histogramPlot"
+      :data="data"
+      :property="selectedProperty"
+      :data-type="propertyDataType"
+    />
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Measure</th>
+          <th scope="col">Values</th>
+        </tr>
+      </thead>
+      <TableBodyNumericValues v-if="data && propertyDataType === 'number'" :data="data" />
+      <TableBodyCountValues v-if="data" :data="data" />
+    </table>
+  </AccordionItem>
 </template>
