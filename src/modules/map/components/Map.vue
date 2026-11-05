@@ -25,9 +25,38 @@ const BASEMAP_STYLE_URL = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style
 onMounted(() => {
   mapStore.map = initMap(MAP.divID)
 
-  // app.map.on('load', () => {
-  const adapter = createWHFDBAdapter(app.map)
+  app.map.on('load', () => {
+    const layerRegistry = createLayerRegistry(app.map)
+    for (const [key, value] of Object.entries(BASEMAPS)) {
+      layerRegistry.add(value)
+    }
 
+    const adapter = createWHFDBAdapter(app.map)
+    app.controls.add(
+      'layerControl',
+      new LayerControl({
+        collapsed: false,
+        panelWidth: 340,
+        panelMinWidth: 240,
+        panelMaxWidth: 960,
+        enableContextMenu: false,
+        showStyleEditor: false, // set to false to unable removal of layers
+        excludeLayers: [
+          // exclude all terraDraw layers
+          'td-polygon',
+          'td-polygon-outline',
+          'td-linestring',
+          'td-point',
+          'td-point-marker'
+        ],
+        basemapStyleUrl: BASEMAP_STYLE_URL, // Enables reliable basemap vs user layer detection
+        customLayerAdapters: [adapter],
+        layerStates: Object.fromEntries(
+          adapter.getLayerIds().map((id) => [id, { name: adapter.getName(id) }])
+        )
+      })
+    )
+  })
   app.controls = createControlRegistry(mapStore.map)
   app.controls.add('scale', new ScaleControl())
   app.controls.add('fullScreen', new FullscreenControl())
@@ -35,30 +64,6 @@ onMounted(() => {
   app.controls.add('globe', new GlobeControl())
   app.controls.add('featureInfo', new FeatureInfoControl({ layer: GHFDB.R2024.id }))
   app.controls.add('legend', new LegendControl({ layer: GHFDB.R2024.id }), 'bottom-right')
-  app.controls.add(
-    'layerControl',
-    new LayerControl({
-      collapsed: false,
-      panelWidth: 340,
-      panelMinWidth: 240,
-      panelMaxWidth: 960,
-      enableContextMenu: false,
-      showStyleEditor: false, // set to false to unable removal of layers
-      excludeLayers: [
-        // exclude all terraDraw layers
-        'td-polygon',
-        'td-polygon-outline',
-        'td-linestring',
-        'td-point',
-        'td-point-marker'
-      ],
-      basemapStyleUrl: BASEMAP_STYLE_URL, // Enables reliable basemap vs user layer detection
-      customLayerAdapters: [adapter],
-      layerStates: Object.fromEntries(
-        adapter.getLayerIds().map((id) => [id, { name: adapter.getName(id) }])
-      )
-    })
-  )
 })
 
 /**
