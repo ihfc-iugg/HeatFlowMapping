@@ -1,9 +1,9 @@
 <script setup>
 import { defineProps, watch } from 'vue'
 import VueMultiselect from 'vue-multiselect/src/Multiselect.vue'
-import { useFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '../stores/attributeFilter'
 
-const filter = useFilterStore()
+const filter = useAttributeFilterStore()
 
 const props = defineProps({
   uuid: { type: String, required: true },

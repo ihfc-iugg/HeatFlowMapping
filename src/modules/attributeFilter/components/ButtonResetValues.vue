@@ -1,13 +1,13 @@
 <script setup>
 import { defineProps } from 'vue'
-import { useFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '../stores/attributeFilter'
 import RebootSVG from '@/shared/assets/icons/reboot-bootstrap.svg'
 
 const props = defineProps({
   uuid: { type: String, required: true }
 })
 
-const filter = useFilterStore()
+const filter = useAttributeFilterStore()
 </script>
 
 <template>

@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { useApplicationStore } from '@/core/stores/app'
 import { getRange, getNumberValues } from '@/shared/services/ghfdb/properties'
 
-export const useFilterStore = defineStore('filter', () => {
+export const useAttributeFilterStore = defineStore('filter', () => {
   const app = useApplicationStore()
   const limit = computed(() => {
     return Object.keys(app.attributeFilter).length < 10 ? false : true

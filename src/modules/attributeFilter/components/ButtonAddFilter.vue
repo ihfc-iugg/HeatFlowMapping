@@ -1,7 +1,7 @@
 <script setup>
-import { useFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '../stores/attributeFilter'
 
-const filter = useFilterStore()
+const filter = useAttributeFilterStore()
 </script>
 
 <template>

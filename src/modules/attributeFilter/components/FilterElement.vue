@@ -7,7 +7,7 @@ import SelectProperty from '@/shared/components/SelectProperty.vue'
 import MultiSelectPropertyValues from './MultiSelectPropertyValues.vue'
 import RangeSlider from './RangeSlider.vue'
 
-import { useFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '../stores/attributeFilter'
 import { useApplicationStore } from '@/core/stores/app.js'
 import {
   getEnumValues,
@@ -16,7 +16,7 @@ import {
   getNumberValues
 } from '@/shared/services/ghfdb/properties.js'
 
-const filter = useFilterStore()
+const filter = useAttributeFilterStore()
 const app = useApplicationStore()
 const options = ref(null)
 const data = ref(getNumberValues(app.geojson, 'q'))
@@ -44,17 +44,16 @@ watch(
     const dataType = props.filterObj.dataType
     const property = props.filterObj.property
 
-    switch (dataType) {
-      case 'number':
-        data.value = getNumberValues(app.geojson, props.filterObj.property)
-        range.value = getRange(data.value)
-        props.filterObj.values = range.value
-      case 'enum':
-        options.value = getEnumValues(property, app.dataSchema)
-      case 'boolean':
-        options.value = getBooleanValues(property, app.dataSchema)
-      default:
-        return null
+    if (dataType === 'number') {
+      data.value = getNumberValues(app.geojson, props.filterObj.property)
+      range.value = getRange(data.value)
+      props.filterObj.values = range.value
+    } else if (dataType === 'enum') {
+      options.value = getEnumValues(property, app.dataSchema)
+    } else if (dataType === 'boolean') {
+      options.value = getBooleanValues(property, app.dataSchema)
+    } else {
+      return null
     }
   }
 )

@@ -19,7 +19,7 @@ const histogrammSlider = ref(null)
  * @param {Array} values
  */
 function onFinish(values) {
-  props.filterObj.values = [values.from, values.to]
+  props.filterObj.values = { min: values.from, max: values.to }
 }
 
 /**
@@ -29,7 +29,7 @@ function onFinish(values) {
  */
 function onInputChange(newMin, newMax) {
   histogrammSlider.value.update({ from: newMin, to: newMax })
-  props.filterObj.values = [newMin, newMax]
+  props.filterObj.values = { min: newMin, max: newMax }
 }
 
 /**
@@ -37,8 +37,8 @@ function onInputChange(newMin, newMax) {
  * @param {Event} event
  */
 function onSliderChange(event) {
-  props.filterObj.values[0] = event.from
-  props.filterObj.values[1] = event.to
+  props.filterObj.values.min = event.from
+  props.filterObj.values.max = event.to
 }
 
 watch(
@@ -77,22 +77,22 @@ watch(
 
   <div class="slider-inputs d-flex justify-content-between">
     <input
-      v-model="props.filterObj.values[0]"
+      v-model="props.filterObj.values.min"
       type="number"
       class="form-control me-1"
       :min="props.range[0]"
       :max="props.range[1]"
       placeholder="Min"
-      @change="onInputChange(props.filterObj.values[0], props.filterObj.values[1])"
+      @change="onInputChange(props.filterObj.values.min, props.filterObj.values.max)"
     />
     <input
-      v-model="props.filterObj.values[1]"
+      v-model="props.filterObj.values.max"
       type="number"
       class="form-control ms-1"
       :min="props.range[0]"
       :max="props.range[1]"
       placeholder="Max"
-      @change="onInputChange(props.filterObj.values[0], props.filterObj.values[1])"
+      @change="onInputChange(props.filterObj.values.min, props.filterObj.values.max)"
     />
   </div>
 </template>

@@ -1,12 +1,12 @@
 /**
  * @description Generates filter expression for properties of type number
  * @param {String} property
- * @param {Array} values
+ * @param {Object} values
  * @returns {Array}
  */
 export function buildFilterExpression(property, values) {
-  const minValue = values[0]
-  const maxValue = values[1]
+  const minValue = values.min
+  const maxValue = values.max
 
   let filterExpression = [
     'all',
