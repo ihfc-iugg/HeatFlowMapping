@@ -4,7 +4,6 @@ import { onMounted } from 'vue'
 import Map from '@/modules/map/components/Map.vue'
 import PanelSwitcherButtonGroup from '@/modules/panelSwitcher/components/PanelSwitcherButtonGroup.vue'
 import Offcanvase from '@/modules/offcanvase/components/Offcanvase.vue'
-import LayerPanelLayout from './LayerPanelLayout.vue'
 import FilterPanelLayout from './FilterPanelLayout.vue'
 import StatisticsPanelLayout from './StatisticsPanelLayout.vue'
 import AnalysisPanelLayout from './AnalysisPanelLayout.vue'
@@ -16,6 +15,7 @@ import { useSchemaStore } from '../stores/schema'
 import { useApplicationStore } from '../stores/app'
 import { useGHFDBStore } from '../stores/ghfdb.js'
 import { useDrawStore } from '../stores/draw.js'
+import { useSchema } from '@/shared/composables/useSchema.js'
 
 import { CIRCLE } from '@/shared/constants/application.js'
 import { SCHEMA } from '@/shared/constants/schema.js'
@@ -27,7 +27,6 @@ const draw = useDrawStore()
 
 onMounted(async () => {
   app.geojson = await ghfdb.initData()
-  // app.map.on('load', () => {
   ghfdb.addGhfdbToMap(
     app.map,
     app.geojson,

@@ -5,8 +5,10 @@ import NavBarButtonGroup from './NavBarButtonGroup.vue'
 import PolygonDrawToolsButtonGroup from './PolygonDrawToolsButtonGroup.vue'
 import InfoCardBody from './InfoCardBody.vue'
 import { useSpatialFilterStore } from '../stores/spatialFilter.js'
+import { useApplicationStore } from '@/core/stores/app.js'
 
 const spatialfilter = useSpatialFilterStore()
+const app = useApplicationStore()
 </script>
 
 <template>
@@ -17,7 +19,7 @@ const spatialfilter = useSpatialFilterStore()
       :id="spatialFiltertoolbox"
       :title="'Polygon Draw Toolbox'"
     >
-      <PolygonDrawToolsButtonGroup />
+      <PolygonDrawToolsButtonGroup v-if="app.map && app.draw" />
     </Card>
     <Card
       v-if="spatialfilter.activeTab == 'info'"

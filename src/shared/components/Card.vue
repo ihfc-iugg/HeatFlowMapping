@@ -16,8 +16,8 @@ const props = defineProps({
 
 <template>
   <div class="card mt-1" :id="props.id">
-    <div class="card-header" v-if="props.title">{{ props.title }}</div>
     <div class="card-body">
+      <p class="card-title fs-6 fw-bold" v-if="props.title">{{ props.title }}</p>
       <slot />
     </div>
   </div>

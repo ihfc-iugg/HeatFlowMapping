@@ -1,4 +1,3 @@
-Map Legend
 <script setup>
 import { onMounted } from 'vue'
 import { useApplicationStore } from '@/core/stores/app'

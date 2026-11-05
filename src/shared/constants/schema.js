@@ -1,7 +1,9 @@
+import schemaUrl from '@/shared/assets/data/Heatflow_worldAPI_Hardcoded.yaml?url'
+
 export const SCHEMA = Object.freeze({
   R2024: {
     id: 'R2024',
-    url: '@/shared/assets/data/Heatflow_worldAPI_Hardcoded.yaml',
+    url: schemaUrl,
     parentProperties: [
       'q',
       'q_uncertainty',
