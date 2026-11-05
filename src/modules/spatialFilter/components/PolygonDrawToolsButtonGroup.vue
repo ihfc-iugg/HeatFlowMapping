@@ -5,6 +5,7 @@ import BoundingBoxSVG from '@/shared/assets/icons/bounding-box-circles-bootstrap
 import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 import { removePrevious, getFeature } from '../service'
+import { buildWithinFilterExpression } from '@/shared/services/map/filter/buildFilterExpressions'
 
 const spatialFilter = useSpatialFilterStore()
 const app = useApplicationStore()
@@ -27,7 +28,7 @@ function onDelete() {
  */
 function onFinish(id, features) {
   app.spatialFilter[spatialFilter.uuid].feature = getFeature(id, features)
-  app.spatialFilter[spatialFilter.uuid].expression = spatialFilter.writeFilterExpression(
+  app.spatialFilter[spatialFilter.uuid].expression = buildWithinFilterExpression(
     app.spatialFilter[spatialFilter.uuid].feature
   )
 }

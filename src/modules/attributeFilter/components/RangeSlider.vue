@@ -2,7 +2,7 @@
 import { defineProps, ref, watch } from 'vue'
 import HistogramSlider from 'vue3-histogram-slider'
 import 'vue3-histogram-slider/dist/histogram-slider.css'
-import { buildFilterExpression } from '@/shared/services/map/filter/buildFilterExpressions'
+import { buildRangeFilterExpression } from '@/shared/services/map/filter/buildFilterExpressions'
 
 const props = defineProps({
   uuid: { type: String, required: true },
@@ -46,7 +46,7 @@ watch(
   () => {
     const property = props.filterObj.property
     const values = props.filterObj.values
-    props.filterObj.expression = buildFilterExpression(property, values)
+    props.filterObj.expression = buildRangeFilterExpression(property, values)
   }
 )
 

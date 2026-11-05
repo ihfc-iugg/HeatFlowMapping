@@ -44,25 +44,11 @@ export const useSpatialFilterStore = defineStore('Spatial filter', () => {
     app.spatialFilter[uuid.value].drawId = id
   }
 
-  /**
-   * @description Writes the location filter expression based on the provided GeoJSON object.
-   * @param {Object} feature
-   */
-  function writeFilterExpression(feature) {
-    let expression = []
-
-    expression.push('within')
-    expression.push(feature)
-
-    return expression
-  }
-
   return {
     activeTab,
     uuid,
     addFilterObject,
     resetFilterObject,
-    setDrawID,
-    writeFilterExpression
+    setDrawID
   }
 })
