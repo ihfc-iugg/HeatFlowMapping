@@ -1,5 +1,5 @@
-import { defineClassBreaks } from '@/shared/utils/ghfdb/classification'
-import { getEnumValues, getBooleanValues } from '@/shared/utils/ghfdb/properties'
+import { defineClassBreaks } from '@/shared/services/ghfdb/classification'
+import { getEnumValues, getBooleanValues } from '@/shared/services/ghfdb/properties'
 
 /**
  * @description write array containg maplibre conform expressions for properties with enum values. Legal values are according to predefined classes

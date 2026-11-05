@@ -1,6 +1,6 @@
 import geostats from 'geostats'
 import { quantileSeq } from 'mathjs'
-import { getEnumValues, getBooleanValues } from '@/shared/utils/ghfdb/properties'
+import { getEnumValues, getBooleanValues } from '@/shared/services/ghfdb/properties'
 
 /**
  * @description

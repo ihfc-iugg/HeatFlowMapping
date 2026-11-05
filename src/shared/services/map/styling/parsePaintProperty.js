@@ -1,4 +1,5 @@
-import { aggregateValues, getRange } from '@/shared/utils/ghfdb/properties'
+import { GHFDB } from '@/shared/constants/geoData'
+import { aggregateValues, getRange } from '@/shared/services/ghfdb/properties'
 
 /**
  * @description Segment a MapLibre `match` paint expression into label/color pairs.
@@ -59,6 +60,7 @@ export function parseCaseExpression(expression) {
   }
 
   console.log(expression)
+  //TODO: hier hardcode ändern
   const classes = [
     { label: 'Nearest Point', color: expression[2] },
     { label: 'Others', color: expression[3] }
@@ -79,6 +81,17 @@ export function parseCaseExpression(expression) {
 export function extractProperty(input) {
   if (Array.isArray(input) && input[0] === 'get') return input[1] ?? null
   return null
+}
+
+/**
+ * @description
+ * @param {String} expression
+ * @returns {Array}
+ */
+export function parseSingleColorExpression(expression) {
+  const classes = [{ label: GHFDB.R2024.title, color: expression }]
+
+  return { classes, fallback: null, property: null }
 }
 
 /**
@@ -116,11 +129,13 @@ function setBounds(classes, geojson, property) {
 }
 
 /**
- *
+ * @description
  * @param {Array} expression
+ * @param {Object} geoJSON
+ * @returns {Array}
  */
 export function parseExpression(expression, geoJSON) {
-  if (!Array.isArray(expression) || expression.length <= 2) return
+  if (expression && !Array.isArray(expression)) return parseSingleColorExpression(expression)
 
   const expressionType = expression[0]
 
