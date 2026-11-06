@@ -1,8 +1,8 @@
-import { defineStore, storeToRefs } from 'pinia'
+import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
-import { usePanelSwitcherStore } from '@/modules/panelSwitcher/stores/panelSwitcher'
+import { usePanelSwitcherStore } from '@/features/panelSwitcher/stores/panelSwitcher'
 import { useSchemaStore } from './schema'
-import { useMapStore } from '@/modules/map/stores/map'
+import { useMapStore } from '@/features/map/stores/map'
 import { useDrawStore } from './draw'
 import { GHFDB } from '@/shared/constants/geoData'
 
@@ -20,6 +20,7 @@ export const useApplicationStore = defineStore(
     const selectedPanel = computed(() => panelSwitcher.selected) // set layers as default panel
     const attributeFilter = ref({})
     const spatialFilter = ref({})
+    const filter = ref({ attribute: null, spatial: null })
     const draw = computed(() => drawStore.tools)
     const controls = ref(null)
 
