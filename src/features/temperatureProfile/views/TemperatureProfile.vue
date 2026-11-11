@@ -14,6 +14,7 @@ import { useWMS } from '@/shared/composables/useWMS.js'
 import { useBootstrapping } from '../composables/useBootstrapping.js'
 import { CRUST1 } from '@/shared/constants/geoData.js'
 import { COLORS } from '@/shared/constants/temperatureProfile.js'
+import { BOOTSTRAPING } from '@/shared/constants/temperatureProfile.js'
 
 const { getFeatureInfo } = useWMS()
 const { bootstrapping } = useBootstrapping()
@@ -34,7 +35,11 @@ const layers = ref([
  * @description
  */
 function handleRunCalculation() {
-  tempProfile.layers = bootstrapping(tempProfile.layers, 20, tempProfile.nearestPoint.properties.q)
+  tempProfile.layers = bootstrapping(
+    tempProfile.layers,
+    BOOTSTRAPING.defaults.t0,
+    tempProfile.nearestPoint.properties.q
+  )
   tempProfile.toggleHasPopup()
 }
 
@@ -79,7 +84,9 @@ watch(
         )
 
         const dZ = featureCollection.features[0].properties.GRAY_INDEX * 1000 //km to m
-        tempProfile.addLayer(null, null, null, null, 2.3, dZ, 2, layer.id, COLORS[ix])
+        if (dZ || dZ > 0) {
+          tempProfile.addLayer(null, null, null, null, 2.3, dZ, 2, layer.id, COLORS[ix])
+        }
       }
     }
   }

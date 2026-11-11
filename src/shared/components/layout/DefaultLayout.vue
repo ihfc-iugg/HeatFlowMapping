@@ -13,9 +13,11 @@ import LegendControlPanel from '@/features/legend/components/LegendControlPanel.
 
 import { useSchemaStore } from '@/core/stores/schema.js'
 import { useApplicationStore } from '@/core/stores/app.js'
-import { useGHFDBStore } from '@/core/stores/ghfdb.js'
+// import { useGHFDBStore } from '@/core/stores/ghfdb.js'
 import { useDrawStore } from '@/core/stores/draw.js'
 import { useSchema } from '@/shared/composables/useSchema.js'
+import { useGhfdb } from '@/shared/composables/useGhfdb.js'
+import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 
 import { CIRCLE } from '@/shared/constants/application.js'
 import { SCHEMA } from '@/shared/constants/schema.js'
@@ -24,15 +26,11 @@ const schema = useSchemaStore()
 const app = useApplicationStore()
 const ghfdb = useGHFDBStore()
 const draw = useDrawStore()
+const { initData, addGhfdbToMap } = useGhfdb()
 
 onMounted(async () => {
-  app.geojson = await ghfdb.initData()
-  ghfdb.addGhfdbToMap(
-    app.map,
-    app.geojson,
-    CIRCLE.styling.defaultColor,
-    CIRCLE.styling.defaultRadius
-  )
+  ghfdb.geojson = await initData()
+  addGhfdbToMap(app.map, ghfdb.geojson, CIRCLE.styling.defaultColor, CIRCLE.styling.defaultRadius)
   draw.setDraw(app.map)
   // })
 

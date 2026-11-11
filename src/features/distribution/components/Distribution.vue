@@ -6,9 +6,11 @@ import TableBodyNumericValues from './TableBodyNumericValues.vue'
 import TableBodyCountValues from './TableBodyCountValues.vue'
 
 import { useApplicationStore } from '@/core/stores/app'
+import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 import { onMounted, watch, ref } from 'vue'
 
 const app = useApplicationStore()
+const ghfdb = useGHFDBStore()
 const histogramPlot = ref(0)
 const selectedProperty = ref('q')
 const propertyDataType = ref('number')
@@ -22,7 +24,7 @@ const data = ref(null)
 function handleSelection(property, dataType) {
   selectedProperty.value = property
   propertyDataType.value = dataType
-  setData(app.geojson, selectedProperty.value)
+  setData(ghfdb.geojson, selectedProperty.value)
 }
 
 /**
@@ -39,7 +41,7 @@ function setData(geojson, property) {
  */
 //TODO: onMounted ändern, weil sonst lange Ladezeit
 onMounted(() => {
-  setData(app.geojson, selectedProperty.value)
+  setData(ghfdb.geojson, selectedProperty.value)
 })
 
 /**

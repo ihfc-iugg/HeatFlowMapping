@@ -4,10 +4,12 @@ import { computed, ref } from 'vue'
 import { extractProperty, parseExpression } from '@/domain/map/styling/parsePaintProperty'
 import { getRange, aggregateValues } from '@/domain/ghfdb/properties'
 import { useApplicationStore } from '@/core/stores/app'
+import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { GHFDB } from '@/shared/constants/geoData'
 
 export const useLegendStore = defineStore('legend', () => {
   const app = useApplicationStore()
+  const ghfdb = useGHFDBStore()
   const isOpen = ref(false)
   const paintProperty = computed(() => {
     return app.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
@@ -16,11 +18,11 @@ export const useLegendStore = defineStore('legend', () => {
     return extractProperty(paintProperty.value)
   })
   const range = computed(() => {
-    const values = aggregateValues(app.geojson, selectedProperty.value)
+    const values = aggregateValues(ghfdb.geojson, selectedProperty.value)
     return getRange(values)
   })
   const legendClasses = computed(() => {
-    if (paintProperty) return parseExpression(paintProperty.value, app.geojson).classes
+    if (paintProperty) return parseExpression(paintProperty.value, ghfdb.geojson).classes
   })
 
   return { isOpen, paintProperty, selectedProperty, range, legendClasses }

@@ -8,14 +8,17 @@ import { useColorbrewer } from '../composables/useColorbrewer'
 import { aggregateValues } from '@/domain/ghfdb/properties'
 import { useApplicationStore } from '@/core/stores/app'
 import { getRange } from '@/domain/ghfdb/properties'
+import { useGHFDBStore } from '@/shared/stores/ghfdb'
 
 // constants
 import { CLASSIFIER } from '@/shared/constants/classificationMethods'
 import { NATUREOFDATA } from '@/shared/constants/colorBrewer'
+import { useGhfdb } from '@/shared/composables/useGhfdb'
 
 export const useDataDrivenColoringStore = defineStore('Data driven coloring', () => {
   const { getSchemaColors } = useColorbrewer()
   const app = useApplicationStore()
+  const ghfdb = useGHFDBStore()
 
   const property = ref('q')
   const dataType = ref('number')
@@ -26,7 +29,7 @@ export const useDataDrivenColoringStore = defineStore('Data driven coloring', ()
   const colors = computed(() => getSchemaColors(selectedColorSchema.value, nrOfClasses.value))
   const values = computed(() => {
     if (dataType.value === 'number')
-      return aggregateValues(app.geojson, property.value).filter(Boolean)
+      return aggregateValues(ghfdb.geojson, property.value).filter(Boolean)
     else return null
   })
   const range = computed(() => {

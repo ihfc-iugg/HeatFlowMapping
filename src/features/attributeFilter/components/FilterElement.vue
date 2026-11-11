@@ -9,6 +9,7 @@ import RangeSlider from './RangeSlider.vue'
 
 import { useAttributeFilterStore } from '../stores/attributeFilter.js'
 import { useApplicationStore } from '@/core/stores/app.js'
+import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 import {
   getEnumValues,
   getBooleanValues,
@@ -18,8 +19,9 @@ import {
 
 const filter = useAttributeFilterStore()
 const app = useApplicationStore()
+const ghfdb = useGHFDBStore()
 const options = ref(null)
-const data = ref(getNumberValues(app.geojson, 'q'))
+const data = ref(getNumberValues(ghfdb.geojson, 'q'))
 const range = ref(getRange(data.value))
 
 const props = defineProps({
@@ -45,7 +47,7 @@ watch(
     const property = props.filterObj.property
 
     if (dataType === 'number') {
-      data.value = getNumberValues(app.geojson, props.filterObj.property)
+      data.value = getNumberValues(ghfdb.geojson, props.filterObj.property)
       range.value = getRange(data.value)
       props.filterObj.values = range.value
     } else if (dataType === 'enum') {

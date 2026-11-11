@@ -87,12 +87,8 @@ watch(
         </th>
       </tr>
     </thead>
-    <tbody
-      v-for="layer in tempProfile.layers"
-      :key="tempProfile.layers.indexOf(layer)"
-      :style="{ backgroundColor: layer.color }"
-    >
-      <tr>
+    <tbody v-for="layer in tempProfile.layers" :key="tempProfile.layers.indexOf(layer)">
+      <tr v-if="layer.dZ > 0">
         <td scope="col" :style="{ backgroundColor: layer.color }">
           <div class="input-group">
             <input
@@ -130,7 +126,7 @@ watch(
           </div>
         </td>
       </tr>
-      <tr class="w-100" :style="{ backgroundColor: layer.color }">
+      <tr v-if="layer.dZ > 0" class="w-100" :style="{ backgroundColor: layer.color }">
         <td class="text-end p-0" colspan="3" :style="{ backgroundColor: layer.color }">
           {{ layer.layerType }}
         </td>

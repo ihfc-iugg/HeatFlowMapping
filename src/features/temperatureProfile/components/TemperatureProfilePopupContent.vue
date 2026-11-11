@@ -8,6 +8,7 @@ import { useApplicationStore } from '@/core/stores/app.js'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile.js'
 import { useTemperatureProfile } from '../composables/useTemperatureProfile.js'
 import { generatePopup } from '@/domain/map/maplibregl.js'
+import { BOOTSTRAPING } from '@/shared/constants/temperatureProfile.js'
 
 const { generatePlotPamareter } = useTemperatureProfile()
 
@@ -33,7 +34,7 @@ onMounted(() => {
   tempProfilePopup.value.on('open', async (event) => {
     const [plotData, temperatureUncertainty, layout] = await generatePlotPamareter(
       tempProfile.layers,
-      20,
+      BOOTSTRAPING.defaults.t0,
       5
     )
     newPlot('tempPlot', [plotData, temperatureUncertainty], layout)

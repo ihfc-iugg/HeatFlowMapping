@@ -14,7 +14,6 @@ export const useApplicationStore = defineStore(
     const mapStore = useMapStore()
     const drawStore = useDrawStore()
 
-    const geojson = ref(null)
     const map = computed(() => mapStore.map)
     const dataSchema = computed(() => schema.data)
     const selectedPanel = computed(() => panelSwitcher.selected) // set layers as default panel

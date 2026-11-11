@@ -5,3 +5,5 @@ export const COLORS = Object.freeze([
   '#fdb462', // middle crust
   '#fb8072' // lower crust
 ])
+
+export const BOOTSTRAPING = Object.freeze({ defaults: { t0: 5 } })

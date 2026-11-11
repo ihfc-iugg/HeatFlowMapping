@@ -1,6 +1,7 @@
 <script setup>
 import { defineEmits } from 'vue'
 import { useApplicationStore } from '@/core/stores/app'
+import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile'
 import { removePreviousPoints, highlightNearestPoint, nearestPoint } from '../service'
 import { GHFDB } from '@/shared/constants/geoData'
@@ -11,6 +12,7 @@ import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 
 const app = useApplicationStore()
+const ghfdb = useGHFDBStore()
 const tempProfile = useTemperatureProfileStore()
 const featureInfoControl = app.controls.get('featureInfo')
 
@@ -53,18 +55,18 @@ app.draw.on('finish', async (id, context) => {
       const pointsToRemove = removePreviousPoints(feature.id, features)
       app.draw.removeFeatures(pointsToRemove)
       tempProfile.geoPoint = feature
-      tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, app.geojson)
+      tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, ghfdb.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
       app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
       app.draw.setMode('select')
     } else if (context.action === 'dragFeature') {
       tempProfile.geoPoint = feature
-      tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, app.geojson)
+      tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, ghfdb.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
       app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
     } else if (context.action === 'dragCoordinate') {
       tempProfile.geoPoint = feature
-      tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, app.geojson)
+      tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, ghfdb.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
       app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
     } else if (context.action === 'dragCoordinateResize') {

@@ -165,7 +165,7 @@ export const CRUST1 = Object.freeze({
       'Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013. <br/> https://igppweb.ucsd.edu/~gabi/rem.html; '
   },
   upper_crust: {
-    id: 'upper_crust_thickness',
+    id: 'upper_crust',
     title: 'CRUST1.0 Upper Crust Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_upper_crust_thickness_epsg3857',
     cardImage:
@@ -176,7 +176,7 @@ export const CRUST1 = Object.freeze({
       'https://igppweb.ucsd.edu/~gabi/rem.html; Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013.'
   },
   middle_crust: {
-    id: 'middle_crust_thickness',
+    id: 'middle_crust',
     title: 'CRUST1.0 Middle Crust Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_middle_crust_thickness_epsg3857',
     cardImage:
@@ -187,7 +187,7 @@ export const CRUST1 = Object.freeze({
       'https://igppweb.ucsd.edu/~gabi/rem.html; Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013.'
   },
   lower_crust: {
-    id: 'lower_crust_thickness',
+    id: 'lower_crust',
     title: 'CRUST1.0 Lower Crust Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_lower_crust_thickness_epsg3857',
     cardImage:

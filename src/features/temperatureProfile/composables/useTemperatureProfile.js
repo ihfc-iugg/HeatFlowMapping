@@ -5,13 +5,22 @@ export function useTemperatureProfile() {
    * @param {Number} uncertainty in percent
    * @returns {Array} xErrorBars
    */
-  function calcXValuesUncertainty(origXValues, uncertainty) {
+  function calcXUncertainty(origXValues, uncertainty) {
+    console.log(origXValues)
     let xErrorBars = []
-    origXValues.slice().forEach((x) => xErrorBars.push(x - x * (uncertainty / 100)))
+    origXValues.slice().forEach((x) => {
+      if (x) xErrorBars.push(x - x * (uncertainty / 100))
+      else xErrorBars.push(null)
+    })
     origXValues
       .slice()
       .reverse()
-      .forEach((x) => xErrorBars.push(x + x * (uncertainty / 100)))
+      .forEach((x) => {
+        if (x) xErrorBars.push(x + x * (uncertainty / 100))
+        else xErrorBars.push(null)
+      })
+
+    console.log(xErrorBars)
     return xErrorBars
   }
 
@@ -20,7 +29,7 @@ export function useTemperatureProfile() {
    * @param {Array} origYValues
    * @returns {Array} yErrorBars
    */
-  function calcYValuesContinuousErrorBars(origYValues) {
+  function calcYUncertainty(origYValues) {
     let yErrorBars = origYValues.map((y) => y)
     origYValues
       .slice()
@@ -35,8 +44,9 @@ export function useTemperatureProfile() {
    * @param {number} t0
    */
   async function generatePlotPamareter(layers, t0, uncertainty) {
-    const temperature = layers.map((layer) => layer.tBot)
-    temperature.unshift(t0)
+    const temperature = layers.map((layer) => layer.tTop)
+    temperature.push(layers.at(-1).tBot)
+
     const depth = layers
       .map((layer) => layer.dZ)
       .map(
@@ -46,6 +56,7 @@ export function useTemperatureProfile() {
         )(0)
       )
     depth.unshift(0)
+    console.log(depth)
 
     // Data
     const plotData = {
@@ -56,13 +67,13 @@ export function useTemperatureProfile() {
       marker: { color: 'blue' },
       textposition: 'top center',
       hoverinfo: 'text+x+y',
-      name: 'Temperature',
+      name: 'Temperature [°C]',
       showlegend: true
     }
 
     const temperatureUncertainty = {
-      x: calcXValuesUncertainty(temperature, uncertainty),
-      y: calcYValuesContinuousErrorBars(depth),
+      x: calcXUncertainty(temperature, uncertainty),
+      y: calcYUncertainty(depth),
       fill: 'tozerox',
       fillcolor: 'rgba(0,100,80,0.2)',
       line: { color: 'transparent' },
@@ -72,17 +83,21 @@ export function useTemperatureProfile() {
     }
 
     // Annotation of layer within graph
+    let y = 0
     const annotations = depth.map((d) => {
+      let annotation
       if (depth.indexOf(d) != 0) {
-        return {
+        annotation = {
           showarrow: false,
           text: layers[depth.indexOf(d) - 1].layerType.toUpperCase(),
           align: 'right',
-          x: 0,
-          xanchor: 'right',
-          y: d,
-          yanchor: 'bottom'
+          x: -50,
+          xanchor: 'left',
+          y: y,
+          yanchor: 'top'
         }
+        y = d
+        return annotation
       }
     })
 

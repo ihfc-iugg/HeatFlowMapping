@@ -2,10 +2,12 @@ import { defineStore } from 'pinia'
 import { computed } from 'vue'
 import { v4 as uuidv4 } from 'uuid'
 import { useApplicationStore } from '@/core/stores/app'
+import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { getRange, getNumberValues } from '@/domain/ghfdb/properties'
 
 export const useAttributeFilterStore = defineStore('filter', () => {
   const app = useApplicationStore()
+  const ghfdb = useGHFDBStore()
   const limit = computed(() => {
     return Object.keys(app.attributeFilter).length < 10 ? false : true
   })
@@ -17,7 +19,7 @@ export const useAttributeFilterStore = defineStore('filter', () => {
    */
   function addFilterObject() {
     const uuid = uuidv4()
-    const values = getNumberValues(app.geojson, 'q')
+    const values = getNumberValues(ghfdb.geojson, 'q')
     app.attributeFilter[uuid] = {
       property: 'q', // default value
       dataType: 'number', // default value

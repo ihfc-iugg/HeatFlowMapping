@@ -2,6 +2,8 @@
 import { onMounted, ref, defineProps } from 'vue'
 import { newPlot } from 'plotly.js-dist'
 import { useApplicationStore } from '@/core/stores/app.js'
+import { useNewSchemaStore } from '@/shared/stores/schema'
+import { useSchemaStore } from '@/core/stores/schema'
 
 const props = defineProps({
   data: {
@@ -19,6 +21,7 @@ const props = defineProps({
 })
 
 const app = useApplicationStore()
+const schema = useSchemaStore()
 const domId = ref('histogramPlot')
 
 /**
