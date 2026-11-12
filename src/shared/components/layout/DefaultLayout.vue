@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted } from 'vue'
 
-import Map from '@/features/map/components/Map.vue'
+import MapView from '@/features/map/components/MapView.vue'
 import PanelSwitcherButtonGroup from '@/features/panelSwitcher/components/PanelSwitcherButtonGroup.vue'
 import Offcanvase from '@/features/offcanvase/components/Offcanvase.vue'
 import FilterPanelLayout from './FilterPanelLayout.vue'
@@ -40,7 +40,7 @@ onMounted(async () => {
 
 <template>
   <div class="wrapper vstack w-100 vh-100">
-    <Map />
+    <MapView />
     <CursorLocation />
     <PointAttributeTablePopup />
     <PanelSwitcherButtonGroup />
