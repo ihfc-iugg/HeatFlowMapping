@@ -1,57 +1,32 @@
-// src/features/schema/stores/schema.store.js
 import { defineStore } from 'pinia'
-import { ref, shallowRef, computed } from 'vue'
-import { loadApiSchema } from '../../domain/ghfdb/loadAPISchema'
+import { ref } from 'vue'
 
-export const useNewSchemaStore = defineStore('schema', () => {
-  // Single source of truth for loading. Derived flags are computed from it.
-  const status = ref('idle') // 'idle' | 'loading' | 'ready' | 'error'
-  const error = shallowRef(null)
+import $RefParser from '@apidevtools/json-schema-ref-parser'
 
-  // shallowRef: the schema is replaced whole, never mutated, so Vue needn't proxy it deeply
-  const data = shallowRef(null)
-  const version = ref(null)
+export const useSchemaStore = defineStore('dataSchema', () => {
+  const isSchemaLoading = ref(null)
+  const data = ref()
 
-  // In-flight request, shared by concurrent callers
-  let pending = null
+  /**
+   * @description Fetches the API data schema and sets the dataSchema, dataVersion, selectableProperties and numberProperties.
+   * @param {String} url
+   */
+  async function initSchema(url) {
+    isSchemaLoading.value = true
 
-  const isLoading = computed(() => status.value === 'loading')
-  const isReady = computed(() => status.value === 'ready')
+    try {
+      await $RefParser.dereference(url).then((apiSchema) => {
+        data.value = apiSchema.components.schemas.Measurement
 
-  function load(url) {
-    if (status.value === 'ready') return Promise.resolve(data.value)
-    if (pending) return pending
-
-    status.value = 'loading'
-    error.value = null
-
-    pending = loadApiSchema(url)
-      .then((measurement) => {
-        data.value = measurement
-        status.value = 'ready'
-        console.log(data.value)
-        return measurement
+        isSchemaLoading.value = false
       })
-      .catch((err) => {
-        error.value = err
-        status.value = 'error'
-        console.error('[schema] failed to load API schema:', err)
-        return null
-      })
-      .finally(() => {
-        pending = null
-      })
-
-    return pending
+    } catch (error) {
+      console.log('Error in dereferencing api schema: ' + error)
+    }
   }
 
   return {
-    status,
-    error,
     data,
-    version,
-    isLoading,
-    isReady,
-    load
+    initSchema
   }
 })

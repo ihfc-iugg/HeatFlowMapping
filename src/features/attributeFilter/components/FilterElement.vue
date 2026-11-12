@@ -8,8 +8,8 @@ import MultiSelectPropertyValues from './MultiSelectPropertyValues.vue'
 import RangeSlider from './RangeSlider.vue'
 
 import { useAttributeFilterStore } from '../stores/attributeFilter.js'
-import { useApplicationStore } from '@/core/stores/app.js'
 import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
+import { useSchemaStore } from '@/shared/stores/schema.js'
 import {
   getEnumValues,
   getBooleanValues,
@@ -18,7 +18,7 @@ import {
 } from '@/domain/ghfdb/properties.js'
 
 const filter = useAttributeFilterStore()
-const app = useApplicationStore()
+const schema = useSchemaStore()
 const ghfdb = useGHFDBStore()
 const options = ref(null)
 const data = ref(getNumberValues(ghfdb.geojson, 'q'))
@@ -51,9 +51,9 @@ watch(
       range.value = getRange(data.value)
       props.filterObj.values = range.value
     } else if (dataType === 'enum') {
-      options.value = getEnumValues(property, app.dataSchema)
+      options.value = getEnumValues(property, schema.data)
     } else if (dataType === 'boolean') {
-      options.value = getBooleanValues(property, app.dataSchema)
+      options.value = getBooleanValues(property, schema.data)
     } else {
       return null
     }

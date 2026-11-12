@@ -1,7 +1,7 @@
 import { buildPaintProperty } from '@/domain/map/styling/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
-import { useApplicationStore } from '@/core/stores/app'
+import { useSchemaStore } from '@/shared/stores/schema'
 import { Map } from 'maplibre-gl'
 
 /**
@@ -10,7 +10,7 @@ import { Map } from 'maplibre-gl'
  */
 export function useLayerColoring() {
   const dataDriven = useDataDrivenColoringStore()
-  const app = useApplicationStore()
+  const schema = useSchemaStore()
 
   /**
    * @description
@@ -24,7 +24,7 @@ export function useLayerColoring() {
       nrOfClasses: dataDriven.nrOfClasses,
       method: dataDriven.selectedMethod.name,
       colors: dataDriven.colors,
-      dataSchema: app.dataSchema
+      dataSchema: schema.data
     }
 
     if (dataDriven.dataType === 'number') {

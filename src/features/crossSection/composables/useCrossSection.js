@@ -1,11 +1,11 @@
-import { useApplicationStore } from '@/core/stores/app'
+import { useSchemaStore } from '@/shared/stores/schema'
 
 /**
  *
  * @returns
  */
 export function useCrossSection() {
-  const app = useApplicationStore()
+  const schema = useSchemaStore()
 
   /**
    *
@@ -77,9 +77,9 @@ export function useCrossSection() {
         anchor: 'x',
         title: {
           text:
-            app.dataSchema.properties[property].title +
+            schema.data.properties[property].title +
             ' [' +
-            app.dataSchema.properties[property].units +
+            schema.data.properties[property].units +
             ']'
         },
         domain: [0.3, 1], // Increase gap between plots

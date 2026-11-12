@@ -1,7 +1,5 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import { useNewSchemaStore } from '../shared/stores/schema.js'
-import { SCHEMA } from '../shared/constants/globalHeatFlowDatabase.js'
 
 import { Buffer } from 'buffer'
 
@@ -17,8 +15,6 @@ import { createPinia } from 'pinia'
 const app = createApp(App)
 const pinia = createPinia()
 app.use(pinia)
-
-useNewSchemaStore(pinia).load(SCHEMA.r2024.url)
 
 app.mount(document.getElementsByClassName('whfd-mapping')[0])
 

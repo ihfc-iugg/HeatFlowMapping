@@ -7,12 +7,12 @@ import AccordionItem from '@/shared/components/ui/AccordionItem.vue'
 import SelectProperty from '@/shared/components/ui/SelectProperty.vue'
 
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring.js'
-import { useApplicationStore } from '@/core/stores/app.js'
+import { useSchemaStore } from '@/shared/stores/schema.js'
 import { watch } from 'vue'
 import { classesLength } from '@/domain/ghfdb/classification.js'
 
 const dataDriven = useDataDrivenColoringStore()
-const app = useApplicationStore()
+const schema = useSchemaStore()
 
 /**
  * @description
@@ -30,11 +30,7 @@ watch(
     // TODO: change for not hard coded solution
     if (dataDriven.dataType === 'number') dataDriven.nrOfClasses = 3
     else
-      dataDriven.nrOfClasses = classesLength(
-        dataDriven.property,
-        dataDriven.dataType,
-        app.dataSchema
-      )
+      dataDriven.nrOfClasses = classesLength(dataDriven.property, dataDriven.dataType, schema.data)
   }
 )
 </script>

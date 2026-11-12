@@ -11,11 +11,10 @@ import CursorLocation from '@/features/cursorLocation/components/CursorLocation.
 import PointAttributeTablePopup from '@/features/infoPopup/components/PointAttributeTablePopup.vue'
 import LegendControlPanel from '@/features/legend/components/LegendControlPanel.vue'
 
-import { useSchemaStore } from '@/core/stores/schema.js'
+// import { useSchemaStore } from '@/core/stores/schema.js'
+import { useSchemaStore } from '@/shared/stores/schema.js'
 import { useApplicationStore } from '@/core/stores/app.js'
-// import { useGHFDBStore } from '@/core/stores/ghfdb.js'
 import { useDrawStore } from '@/core/stores/draw.js'
-import { useSchema } from '@/shared/composables/useSchema.js'
 import { useGhfdb } from '@/shared/composables/useGhfdb.js'
 import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 
@@ -32,9 +31,9 @@ onMounted(async () => {
   ghfdb.geojson = await initData()
   addGhfdbToMap(app.map, ghfdb.geojson, CIRCLE.styling.defaultColor, CIRCLE.styling.defaultRadius)
   draw.setDraw(app.map)
-  // })
 
-  await schema.fetchDataSchema(SCHEMA.R2024.url)
+  await schema.initSchema(SCHEMA.R2024.url)
+  console.log(schema.data)
 })
 </script>
 
@@ -42,9 +41,9 @@ onMounted(async () => {
   <div class="wrapper vstack w-100 vh-100">
     <MapView />
     <CursorLocation />
-    <PointAttributeTablePopup />
+    <PointAttributeTablePopup v-if="app.controls" />
     <PanelSwitcherButtonGroup />
-    <LegendControlPanel />
+    <LegendControlPanel v-if="app.controls" />
     <Offcanvase v-if="app.selectedPanel">
       <!-- <LayerPanelLayout v-if="app.selectedPanel.id == 'layers'" /> -->
       <FilterPanelLayout v-if="app.selectedPanel.id == 'filter'" />
