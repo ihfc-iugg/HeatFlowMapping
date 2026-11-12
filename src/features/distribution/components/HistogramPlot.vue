@@ -1,9 +1,6 @@
 <script setup>
 import { onMounted, ref, defineProps } from 'vue'
-import { newPlot } from 'plotly.js-dist'
-import { useApplicationStore } from '@/core/stores/app.js'
-import { useNewSchemaStore } from '@/shared/stores/schema'
-import { useSchemaStore } from '@/core/stores/schema'
+import { useSchemaStore } from '@/shared/stores/schema'
 
 const props = defineProps({
   data: {
@@ -20,7 +17,6 @@ const props = defineProps({
   }
 })
 
-const app = useApplicationStore()
 const schema = useSchemaStore()
 const domId = ref('histogramPlot')
 
@@ -30,7 +26,8 @@ const domId = ref('histogramPlot')
  * @param {String} property
  * @param {String} dataType
  */
-function plotHistogram(data, property, dataType) {
+async function plotHistogram(data, property, dataType) {
+  const { newPlot } = await import('plotly.js-dist')
   const trace = {
     x: data,
     type: 'histogram',
@@ -39,9 +36,9 @@ function plotHistogram(data, property, dataType) {
     }
   }
 
-  let xText = app.dataSchema.properties[property].title
+  let xText = schema.data.properties[property].title
   if (dataType === 'number') {
-    xText = xText + ' [' + app.dataSchema.properties[property].units + ']'
+    xText = xText + ' [' + schema.data.properties[property].units + ']'
   }
 
   const layout = {

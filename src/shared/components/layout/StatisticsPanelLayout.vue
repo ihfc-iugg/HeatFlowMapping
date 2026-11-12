@@ -1,8 +1,21 @@
+Apply
 <script setup>
+import { onMounted, watch, ref, nextTick } from 'vue'
+import { defineAsyncComponent } from 'vue'
 import Accordion from '@/shared/components/ui/Accordion.vue'
-import Distribution from '@/features/distribution/components/Distribution.vue'
 import DataDrivenColoring from '@/features/dataDrivenColoring/views/DataDrivenColoring.vue'
-import { KeepAlive } from 'vue'
+
+const Distribution = defineAsyncComponent(
+  () => import('@/features/distribution/components/Distribution.vue')
+)
+
+onMounted(() => {
+  nextTick(() => {
+    requestIdleCallback(() => {
+      setData(ghfdb.geojson, selectedProperty.value)
+    })
+  })
+})
 </script>
 
 <template>
@@ -13,5 +26,3 @@ import { KeepAlive } from 'vue'
     </Accordion>
   </KeepAlive>
 </template>
-
-<style scoped></style>
