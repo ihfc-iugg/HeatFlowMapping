@@ -1,5 +1,5 @@
 <script setup>
-import { usePanelSwitcherStore } from '../stores/panelSwitcher'
+import { usePanelSwitcherStore } from '@/shared/stores/panelSwitcher'
 import { defineProps } from 'vue'
 
 const panelSwitcher = usePanelSwitcherStore()

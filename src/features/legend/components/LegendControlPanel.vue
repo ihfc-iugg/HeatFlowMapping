@@ -1,19 +1,19 @@
 <script setup>
 import { onMounted } from 'vue'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { useLegendStore } from '../stores/legend'
 import Card from '@/shared/components/ui/Card.vue'
 import { GHFDB } from '@/shared/constants/geoData'
 
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 const legend = useLegendStore()
 
 onMounted(() => {
-  const legendControl = app.controls.get('legend')
+  const legendControl = maplibre.controls.get('legend')
 
   legendControl.onOpen((isOpen) => {
     legend.isOpen = isOpen
-    legend.paintProperty = app.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
+    legend.paintProperty = maplibre.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
   })
 })
 </script>

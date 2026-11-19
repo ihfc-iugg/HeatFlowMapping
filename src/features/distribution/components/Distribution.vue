@@ -5,11 +5,9 @@ import HistogramPlot from './HistogramPlot.vue'
 import TableBodyNumericValues from './TableBodyNumericValues.vue'
 import TableBodyCountValues from './TableBodyCountValues.vue'
 
-import { useApplicationStore } from '@/core/stores/app'
 import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 import { onMounted, watch, ref } from 'vue'
 
-const app = useApplicationStore()
 const ghfdb = useGHFDBStore()
 const histogramPlot = ref(0)
 const selectedProperty = ref('q')

@@ -2,13 +2,13 @@
 import SelectProperty from '@/shared/components/ui/SelectProperty.vue'
 import { useCrossSectionStore } from '../stores/crossSection'
 import { removeLayerAndSource, addOrientedBBoxToMap } from '../service'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { buildCasePaintProperty } from '@/domain/map/styling/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 
 const crossSection = useCrossSectionStore()
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 
 /**
  * @description
@@ -20,14 +20,14 @@ function handleSelection(property) {
 }
 
 function onInput() {
-  removeLayerAndSource([crossSection.orientedBBoxId], crossSection.orientedBBoxId, app.map)
-  addOrientedBBoxToMap(crossSection.orientedBBox, crossSection.orientedBBoxId, app.map)
+  removeLayerAndSource([crossSection.orientedBBoxId], crossSection.orientedBBoxId, maplibre.map)
+  addOrientedBBoxToMap(crossSection.orientedBBox, crossSection.orientedBBoxId, maplibre.map)
   const expression = buildCasePaintProperty(
     crossSection.idsOfPntWithin,
     CIRCLE.styling.defaultColor,
     CIRCLE.styling.highlightColor
   )
-  app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', expression)
+  maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', expression)
 }
 </script>
 

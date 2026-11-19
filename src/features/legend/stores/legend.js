@@ -3,16 +3,16 @@ import { computed, ref } from 'vue'
 
 import { extractProperty, parseExpression } from '@/domain/map/styling/parsePaintProperty'
 import { getRange, aggregateValues } from '@/domain/ghfdb/properties'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { GHFDB } from '@/shared/constants/geoData'
 
 export const useLegendStore = defineStore('legend', () => {
-  const app = useApplicationStore()
+  const maplibre = useMaplibreStore()
   const ghfdb = useGHFDBStore()
   const isOpen = ref(false)
   const paintProperty = computed(() => {
-    return app.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
+    return maplibre.map.getPaintProperty(GHFDB.R2024.id, 'circle-color')
   })
   const selectedProperty = computed(() => {
     return extractProperty(paintProperty.value)

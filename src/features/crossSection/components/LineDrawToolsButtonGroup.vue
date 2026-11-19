@@ -7,15 +7,17 @@ import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 
 import { useCrossSectionStore } from '../stores/crossSection'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
+import { useDrawStore } from '@/shared/stores/draw'
 import { removeLayerAndSource, addLineStringLable, addOrientedBBoxToMap } from '../service'
 import { buildCasePaintProperty } from '@/domain/map/styling/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 
 const crossSection = useCrossSectionStore()
-const app = useApplicationStore()
-const featureInfoControl = app.controls.get('featureInfo')
+const maplibre = useMaplibreStore()
+const draw = useDrawStore()
+const featureInfoControl = maplibre.controls.get('featureInfo')
 
 const emit = defineEmits(['lineStringDeleted'])
 
@@ -34,22 +36,22 @@ function deleteLineString() {
 function onDelete() {
   if (!crossSection.lineString) return
   // remove corridor polygon
-  removeLayerAndSource([crossSection.orientedBBoxId], crossSection.orientedBBoxId, app.map)
+  removeLayerAndSource([crossSection.orientedBBoxId], crossSection.orientedBBoxId, maplibre.map)
 
   // remove labels
   const layers = [
     crossSection.orientedBBoxLabelId + 'Title',
     crossSection.orientedBBoxLabelId + 'Circle'
   ]
-  removeLayerAndSource(layers, crossSection.orientedBBoxLabelId, app.map)
+  removeLayerAndSource(layers, crossSection.orientedBBoxLabelId, maplibre.map)
 
   // remove lineString from terradraw
   const lineStringID = crossSection.lineString.id
-  app.draw.deselectFeature(lineStringID)
-  app.draw.removeFeatures([lineStringID])
+  draw.tools.deselectFeature(lineStringID)
+  draw.tools.removeFeatures([lineStringID])
   crossSection.lineString = null
-  app.map.setBearing(0)
-  app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', CIRCLE.styling.defaultColor)
+  maplibre.map.setBearing(0)
+  maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', CIRCLE.styling.defaultColor)
 }
 
 /**
@@ -58,33 +60,33 @@ function onDelete() {
  */
 function onFinish(feature) {
   crossSection.lineString = feature
-  addLineStringLable(feature, crossSection.orientedBBoxLabelId, app.map)
-  addOrientedBBoxToMap(crossSection.orientedBBox, crossSection.orientedBBoxId, app.map)
+  addLineStringLable(feature, crossSection.orientedBBoxLabelId, maplibre.map)
+  addOrientedBBoxToMap(crossSection.orientedBBox, crossSection.orientedBBoxId, maplibre.map)
 
   const expression = buildCasePaintProperty(
     crossSection.idsOfPntWithin,
     CIRCLE.styling.defaultColor,
     CIRCLE.styling.highlightColor
   )
-  app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', expression)
+  maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', expression)
 }
 
 /**
  * @description Logic for drawing polygons.
  *
  */
-app.draw.on('finish', (id, context) => {
-  const features = app.draw.getSnapshot()
+draw.tools.on('finish', (id, context) => {
+  const features = draw.tools.getSnapshot()
   const feature = features.filter((feature) => feature.id === id)[0]
 
   if (feature.geometry.type === 'LineString') {
     if (context.action === 'draw') {
       const featuresToRemove = removePreviousLineStrings(feature.id, features)
-      app.draw.removeFeatures(featuresToRemove)
+      draw.tools.removeFeatures(featuresToRemove)
       let restrictedGeometry = restrictLineCoordinatesToTwoPoints(feature)
-      app.draw.updateFeatureGeometry(feature.id, restrictedGeometry)
+      draw.tools.updateFeatureGeometry(feature.id, restrictedGeometry)
       onFinish(feature)
-      app.draw.setMode('select')
+      draw.tools.setMode('select')
     } else if (context.action === 'dragFeature') {
       onFinish(feature)
     } else if (context.action === 'dragCoordinate') {
@@ -120,7 +122,7 @@ app.draw.on('finish', (id, context) => {
         class="btn btn-outline-success"
         for="btnRadioCrossSectionLine"
         title="Draw Line"
-        @click="app.draw.setMode('linestring')"
+        @click="draw.tools.setMode('linestring')"
       >
         <SlashSVG />
       </label>
@@ -136,7 +138,7 @@ app.draw.on('finish', (id, context) => {
         class="btn btn-outline-success"
         for="btnRadioCrossSectionSelect"
         title="Select Line"
-        @click="app.draw.setMode('select')"
+        @click="draw.tools.setMode('select')"
       >
         <HandIndexSVG />
       </label>

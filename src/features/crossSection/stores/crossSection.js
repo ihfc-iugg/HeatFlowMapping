@@ -3,12 +3,10 @@ import { computed, ref } from 'vue'
 import { point, bearing as bearingTurfJS } from '@turf/turf'
 
 import { calculateOrientedBBox } from '@/domain/geo/orientedBBox'
-import { useApplicationStore } from '@/core/stores/app'
 import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { extractIds, orderPointsInBBox } from '../service'
 
 export const useCrossSectionStore = defineStore('Cross Section Store', () => {
-  const app = useApplicationStore()
   const ghfdb = useGHFDBStore()
 
   const selectedTab = ref('settings') // default

@@ -1,5 +1,5 @@
 <script setup>
-import { useSchemaStore } from '@/core/stores/schema'
+import { useSchemaStore } from '@/shared/stores/schema'
 import { computed, ref, defineEmits, defineProps } from 'vue'
 
 const props = defineProps({

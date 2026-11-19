@@ -9,7 +9,6 @@ import {
 } from 'terra-draw'
 import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter'
 import { Map } from 'maplibre-gl'
-import { lineString } from '@turf/turf'
 
 export const useDrawStore = defineStore('Setup and access draw tool', () => {
   const tools = ref(null)
@@ -101,61 +100,8 @@ export const useDrawStore = defineStore('Setup and access draw tool', () => {
     tools.value.start()
   }
 
-  //   /**
-  //    * @description Sets the selected feature in the store.
-  //    * @param {Object} feature
-  //    */
-  //   function setSelectedFeature(feature) {
-  //     selectedFeature.value = feature
-  //   }
-
-  //   /**
-  //    * @description Returns an array of feature IDs to be removed from the map.
-  //    * @param {Array} features
-  //    * @param {Object} featureToKeep
-  //    * @param {String} featureType
-  //    * @returns {Array} Array of Ids
-  //    */
-  //   function getFeatureIdsToRemove(features, featureToKeep) {
-  //     let featureIds = []
-  //     features.forEach((feature) => {
-  //       if (feature.geometry.type === featureToKeep.geometry.type && feature.id != featureToKeep.id) {
-  //         featureIds.push(feature.id)
-  //         console.log(feature.id)
-  //       }
-  //     })
-  //     return featureIds
-  //   }
-
-  //   /**
-  //    *
-  //    * @description Get selected line, keep only start and end coordinate to avoid edges and add it as feature.
-  //    * @param {Object} lineFeature
-  //    */
-  //   function lineCoordinatesConstrain(lineFeature) {
-  //     if (lineFeature.geometry.coordinates.length > 2) {
-  //       const firstPoint = lineFeature.geometry.coordinates[0]
-  //       const lastPoint =
-  //         lineFeature.geometry.coordinates[lineFeature.geometry.coordinates.length - 1]
-
-  //       const featureId = tools.value.getFeatureId()
-
-  //       return lineString([firstPoint, lastPoint], { mode: 'linestring' }, { id: featureId })
-  //     } else {
-  //       return lineFeature
-  //     }
-  //   }
-
   return {
     tools,
-    // selectedFeature,
-    // pointMode,
-    // lineMode,
-    // polygonMode,
-    // selectMode,
     setDraw
-    // setSelectedFeature,
-    // getFeatureIdsToRemove,
-    // lineCoordinatesConstrain
   }
 })

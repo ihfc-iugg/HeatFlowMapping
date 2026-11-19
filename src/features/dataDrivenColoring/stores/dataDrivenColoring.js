@@ -6,7 +6,6 @@ import colorbrewer from 'colorbrewer'
 // stores composables
 import { useColorbrewer } from '../composables/useColorbrewer'
 import { aggregateValues } from '@/domain/ghfdb/properties'
-import { useApplicationStore } from '@/core/stores/app'
 import { getRange } from '@/domain/ghfdb/properties'
 import { useGHFDBStore } from '@/shared/stores/ghfdb'
 
@@ -17,7 +16,6 @@ import { useGhfdb } from '@/shared/composables/useGhfdb'
 
 export const useDataDrivenColoringStore = defineStore('Data driven coloring', () => {
   const { getSchemaColors } = useColorbrewer()
-  const app = useApplicationStore()
   const ghfdb = useGHFDBStore()
 
   const property = ref('q')

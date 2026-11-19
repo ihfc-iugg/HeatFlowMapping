@@ -1,7 +1,7 @@
 <script setup>
-import { useApplicationStore } from '@/core/stores/app'
+import { usePanelSwitcherStore } from '@/shared/stores/panelSwitcher'
 
-const app = useApplicationStore()
+const panelSwitcher = usePanelSwitcherStore()
 </script>
 
 <template>
@@ -16,11 +16,11 @@ const app = useApplicationStore()
     <div class="offcanvas-header bg-primary text-light">
       <div class="row">
         <div class="col">
-          <component :is="app.selectedPanel.svg" />
+          <component :is="panelSwitcher.selected.svg" />
         </div>
         <div class="col col-md-auto">
           <h5 class="offcanvas-title text-light">
-            {{ app.selectedPanel.title }}
+            {{ panelSwitcher.selected.title }}
           </h5>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { newPlot } from 'plotly.js-dist'
 import Card from '@/shared/components/ui/Card.vue'
 import AddLayerBtn from './AddLayerBtn.vue'
 import RemoveLastLayerBtn from './RemoveLastLayerBtn.vue'
-import { useApplicationStore } from '@/core/stores/app.js'
+import { useMaplibreStore } from '@/shared/stores/maplibre.js'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile.js'
 import { useTemperatureProfile } from '../composables/useTemperatureProfile.js'
 import { generatePopup } from '@/domain/map/maplibregl.js'
@@ -12,7 +12,7 @@ import { BOOTSTRAPING } from '@/shared/constants/temperatureProfile.js'
 
 const { generatePlotPamareter } = useTemperatureProfile()
 
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 const tempProfile = useTemperatureProfileStore()
 const tempProfilePopup = ref(null)
 
@@ -29,7 +29,7 @@ onMounted(() => {
     tempProfilePopup.value = null
   }
   const coordinates = tempProfile.geoPoint.geometry.coordinates
-  tempProfilePopup.value = generatePopup(coordinates, app.map)
+  tempProfilePopup.value = generatePopup(coordinates, maplibre.map)
 
   tempProfilePopup.value.on('open', async (event) => {
     const [plotData, temperatureUncertainty, layout] = await generatePlotPamareter(
@@ -45,7 +45,7 @@ onMounted(() => {
     tempProfilePopup.value = null
   })
 
-  tempProfilePopup.value.addTo(app.map)
+  tempProfilePopup.value.addTo(maplibre.map)
 })
 
 /**

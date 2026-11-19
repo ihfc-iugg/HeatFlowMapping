@@ -1,14 +1,14 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 
 const lat = ref(null)
 const lng = ref(null)
 
 onMounted(() => {
-  app.map.on('mousemove', function (e) {
+  maplibre.map.on('mousemove', function (e) {
     lat.value = e.lngLat.wrap().lat.toFixed(5)
     lng.value = e.lngLat.wrap().lng.toFixed(5)
   })

@@ -1,16 +1,16 @@
 <script setup>
 import { onMounted } from 'vue'
-import { useApplicationStore } from '@/core/stores/app.js'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 import 'maplibre-gl-layer-control/style.css'
 import { createLayerRegistry } from '@/domain/map/layerRegistry.js'
 import { BASEMAPS } from '@/shared/constants/geoData.js'
 
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 
 /**@description */
 onMounted(() => {
-  app.map.on('load', () => {
-    const layerRegistry = createLayerRegistry(app.map)
+  maplibre.map.on('load', () => {
+    const layerRegistry = createLayerRegistry(maplibre.map)
     for (const [key, value] of Object.entries(BASEMAPS)) {
       layerRegistry.add(value)
     }

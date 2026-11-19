@@ -1,11 +1,11 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import Card from '@/shared/components/ui/Card.vue'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { useFeatureInfoStore } from '../stores/featureInfoPopup'
 
 const featureInfo = useFeatureInfoStore()
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 const selectedPoint = ref(null)
 const testFlag = ref(false)
 
@@ -13,7 +13,7 @@ const testFlag = ref(false)
  * @description
  */
 onMounted(() => {
-  const featureInfoControl = app.controls.get('featureInfo')
+  const featureInfoControl = maplibre.controls.get('featureInfo')
 
   featureInfoControl.onHasPopupChanged((newHasPopup) => {
     featureInfo.hasPopup = newHasPopup

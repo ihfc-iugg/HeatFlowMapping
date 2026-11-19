@@ -1,6 +1,8 @@
 <script setup>
 import { defineEmits } from 'vue'
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
+import { usePanelSwitcherStore } from '@/shared/stores/panelSwitcher'
+import { useDrawStore } from '@/shared/stores/draw'
 import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { useTemperatureProfileStore } from '../stores/temperatureProfile'
 import { removePreviousPoints, highlightNearestPoint, nearestPoint } from '../service'
@@ -11,10 +13,12 @@ import GeoAltSVG from '@/shared/assets/icons/geo-alt-bootstrap.svg'
 import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 
-const app = useApplicationStore()
+const panelSwitcher = usePanelSwitcherStore()
+const maplibre = useMaplibreStore()
+const draw = useDrawStore()
 const ghfdb = useGHFDBStore()
 const tempProfile = useTemperatureProfileStore()
-const featureInfoControl = app.controls.get('featureInfo')
+const featureInfoControl = maplibre.controls.get('featureInfo')
 
 const emit = defineEmits(['pointDeleted'])
 
@@ -31,8 +35,8 @@ function deletePoint() {
 function onDelete() {
   if (tempProfile.geoPoint) {
     const pointID = tempProfile.geoPoint.id
-    app.draw.deselectFeature(pointID)
-    app.draw.removeFeatures([pointID])
+    draw.tools.deselectFeature(pointID)
+    draw.tools.removeFeatures([pointID])
     tempProfile.layers = []
     tempProfile.geoPoint = null
     tempProfile.nearestPoint = null
@@ -40,35 +44,35 @@ function onDelete() {
     tempProfile.mapBoundsSW = { lng: null, lat: null }
     tempProfile.mapBoundsNE = { lng: null, lat: null }
     tempProfile.mapCanvas = { width: null, height: null }
-    app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', CIRCLE.styling.defaultColor)
+    maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', CIRCLE.styling.defaultColor)
   }
 }
 
 /**
  * @description Logic for drawing polygons.
  */
-app.draw.on('finish', async (id, context) => {
-  const features = app.draw.getSnapshot()
+draw.tools.on('finish', async (id, context) => {
+  const features = draw.tools.getSnapshot()
   const feature = features.filter((feature) => feature.id === id)[0]
   if (feature.geometry.type === 'Point') {
     if (context.action === 'draw') {
       const pointsToRemove = removePreviousPoints(feature.id, features)
-      app.draw.removeFeatures(pointsToRemove)
+      draw.tools.removeFeatures(pointsToRemove)
       tempProfile.geoPoint = feature
       tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, ghfdb.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
-      app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
-      app.draw.setMode('select')
+      maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
+      draw.tools.setMode('select')
     } else if (context.action === 'dragFeature') {
       tempProfile.geoPoint = feature
       tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, ghfdb.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
-      app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
+      maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
     } else if (context.action === 'dragCoordinate') {
       tempProfile.geoPoint = feature
       tempProfile.nearestPoint = nearestPoint(tempProfile.geoPoint, ghfdb.geojson)
       const highlightNearesPoint = highlightNearestPoint(tempProfile.nearestPoint.id)
-      app.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
+      maplibre.map.setPaintProperty(GHFDB.R2024.id, 'circle-color', highlightNearesPoint)
     } else if (context.action === 'dragCoordinateResize') {
       tempProfile.geoPoint = feature
     }
@@ -78,12 +82,12 @@ app.draw.on('finish', async (id, context) => {
 /**
  * @description
  */
-app.map.on('click', async function (e) {
-  if (app.selectedPanel.id == 'analysis') {
+maplibre.map.on('click', async function (e) {
+  if (panelSwitcher.selected.id == 'analysis') {
     tempProfile.screenPoint = e.point
-    tempProfile.mapBoundsSW = app.map.getBounds()._sw
-    tempProfile.mapBoundsNE = app.map.getBounds()._ne
-    tempProfile.mapCanvas = app.map.getCanvas()
+    tempProfile.mapBoundsSW = maplibre.map.getBounds()._sw
+    tempProfile.mapBoundsNE = maplibre.map.getBounds()._ne
+    tempProfile.mapCanvas = maplibre.map.getCanvas()
   }
 })
 </script>
@@ -108,7 +112,7 @@ app.map.on('click', async function (e) {
         class="btn btn-outline-success"
         for="btnRadioTempPoint"
         title="Draw Point"
-        @click="app.draw.setMode('point')"
+        @click="draw.tools.setMode('point')"
       >
         <GeoAltSVG />
       </label>
@@ -124,7 +128,7 @@ app.map.on('click', async function (e) {
         class="btn btn-outline-success"
         for="btnRadioTempSelect"
         title="Select Point"
-        @click="app.draw.setMode('select')"
+        @click="draw.tools.setMode('select')"
       >
         <HandIndexSVG />
       </label>

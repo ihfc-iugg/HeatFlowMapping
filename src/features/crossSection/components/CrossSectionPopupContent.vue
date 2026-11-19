@@ -5,7 +5,7 @@ import { newPlot } from 'plotly.js-dist'
 
 import Card from '@/shared/components/ui/Card.vue'
 
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { useCrossSectionStore } from '../stores/crossSection'
 import { useCrossSection } from '../composables/useCrossSection.js'
 import { calculateZoomDelta } from '../service'
@@ -13,7 +13,7 @@ import { generatePopup } from '@/domain/map/maplibregl'
 
 const { generatePlotPamareter } = useCrossSection()
 
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 const crossSection = useCrossSectionStore()
 const crossSectionPopup = ref(null)
 
@@ -36,7 +36,7 @@ onMounted(() => {
       unit: crossSection.unit
     }
   )
-  crossSectionPopup.value = generatePopup(popupPosition.geometry.coordinates, app.map)
+  crossSectionPopup.value = generatePopup(popupPosition.geometry.coordinates, maplibre.map)
 
   crossSectionPopup.value.on('open', async (event) => {
     const [plotData, offsetTrace, layout] = await generatePlotPamareter(
@@ -48,21 +48,21 @@ onMounted(() => {
     const clientRect = event.target.getElement().getBoundingClientRect()
     const popupWidth = clientRect.width
     const popupHeight = clientRect.height
-    const zoomDelta = calculateZoomDelta(app.map, crossSection.lineString, popupWidth)
+    const zoomDelta = calculateZoomDelta(maplibre.map, crossSection.lineString, popupWidth)
 
-    app.map.easeTo({
+    maplibre.map.easeTo({
       bearing: crossSection.bearing - 90,
       duration: 600,
       essential: true
     })
 
-    app.map.easeTo({
+    maplibre.map.easeTo({
       center: center(crossSection.lineString).geometry.coordinates,
       padding: {
         top: 40 + popupHeight,
         bottom: 40
       },
-      zoom: app.map.getZoom() + zoomDelta,
+      zoom: maplibre.map.getZoom() + zoomDelta,
       bearing: crossSection.bearing - 90,
       duration: 800,
       essential: true
@@ -72,10 +72,10 @@ onMounted(() => {
   crossSectionPopup.value.on('close', (event) => {
     crossSection.toggleHasPopup()
     crossSectionPopup.value = null
-    app.map.easeTo({ bearing: 0 })
+    maplibre.map.easeTo({ bearing: 0 })
   })
 
-  crossSectionPopup.value.addTo(app.map)
+  crossSectionPopup.value.addTo(maplibre.map)
 })
 
 onUnmounted(() => {

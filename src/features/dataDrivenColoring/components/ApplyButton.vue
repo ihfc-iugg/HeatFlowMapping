@@ -1,15 +1,15 @@
 <script setup>
-import { useApplicationStore } from '@/core/stores/app'
+import { useMaplibreStore } from '@/shared/stores/maplibre.js'
 import { useLayerColoring } from '../composables/useLayerColoring.js'
 
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 const { applyColoringLogic } = useLayerColoring()
 
 /**
  * @description
  */
 function onCLick() {
-  applyColoringLogic(app.map)
+  applyColoringLogic(maplibre.map)
 }
 </script>
 

@@ -5,23 +5,21 @@ import { ScaleControl, FullscreenControl, NavigationControl, GlobeControl } from
 import { FeatureInfoControl } from '@/domain/map/controls/FeatureInfoControl.js'
 import { LegendControl } from '@/domain/map/controls/LegendControl.js'
 
-import { useMapStore } from '../stores/map.js'
-import { useApplicationStore } from '@/core/stores/app.js'
+import { useMaplibreStore } from '@/shared/stores/maplibre.js'
 import { createControlRegistry } from '@/domain/map/controls/controlsRegistry.js'
 import { LayerControl } from 'maplibre-gl-layer-control'
 import 'maplibre-gl-layer-control/style.css'
 import { GHFDB } from '@/shared/constants/geoData.js'
 import { createWHFDBAdapter } from '@/domain/map/controls/layerControlSetUp.js'
 
-const mapStore = useMapStore()
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
 const BASEMAP_STYLE_URL = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'
 
 /**@description */
 onMounted(() => {
-  app.map.on('load', () => {
-    const adapter = createWHFDBAdapter(app.map)
-    app.controls.add(
+  maplibre.map.on('load', () => {
+    const adapter = createWHFDBAdapter(maplibre.map)
+    maplibre.controls.add(
       'layerControl',
       new LayerControl({
         collapsed: false,
@@ -46,13 +44,13 @@ onMounted(() => {
       })
     )
   })
-  app.controls = createControlRegistry(mapStore.map)
-  app.controls.add('scale', new ScaleControl())
-  app.controls.add('fullScreen', new FullscreenControl())
-  app.controls.add('navigation', new NavigationControl())
-  app.controls.add('globe', new GlobeControl())
-  app.controls.add('featureInfo', new FeatureInfoControl({ layer: GHFDB.R2024.id }))
-  app.controls.add('legend', new LegendControl({ layer: GHFDB.R2024.id }), 'bottom-right')
+  maplibre.controls = createControlRegistry(maplibre.map)
+  maplibre.controls.add('scale', new ScaleControl())
+  maplibre.controls.add('fullScreen', new FullscreenControl())
+  maplibre.controls.add('navigation', new NavigationControl())
+  maplibre.controls.add('globe', new GlobeControl())
+  maplibre.controls.add('featureInfo', new FeatureInfoControl({ layer: GHFDB.R2024.id }))
+  maplibre.controls.add('legend', new LegendControl({ layer: GHFDB.R2024.id }), 'bottom-right')
 })
 </script>
 

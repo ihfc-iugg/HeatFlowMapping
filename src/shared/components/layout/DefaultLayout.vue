@@ -11,26 +11,32 @@ import CursorLocation from '@/features/cursorLocation/components/CursorLocation.
 import PointAttributeTablePopup from '@/features/infoPopup/components/PointAttributeTablePopup.vue'
 import LegendControlPanel from '@/features/legend/components/LegendControlPanel.vue'
 
-// import { useSchemaStore } from '@/core/stores/schema.js'
 import { useSchemaStore } from '@/shared/stores/schema.js'
-import { useApplicationStore } from '@/core/stores/app.js'
-import { useDrawStore } from '@/core/stores/draw.js'
+import { useMaplibreStore } from '@/shared/stores/maplibre.js'
+import { useDrawStore } from '@/shared/stores/draw.js'
 import { useGhfdb } from '@/shared/composables/useGhfdb.js'
 import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
+import { usePanelSwitcherStore } from '@/shared/stores/panelSwitcher.js'
 
 import { CIRCLE } from '@/shared/constants/application.js'
 import { SCHEMA } from '@/shared/constants/schema.js'
 
 const schema = useSchemaStore()
-const app = useApplicationStore()
+const panelSwitcher = usePanelSwitcherStore()
+const maplibre = useMaplibreStore()
 const ghfdb = useGHFDBStore()
 const draw = useDrawStore()
 const { initData, addGhfdbToMap } = useGhfdb()
 
 onMounted(async () => {
   ghfdb.geojson = await initData()
-  addGhfdbToMap(app.map, ghfdb.geojson, CIRCLE.styling.defaultColor, CIRCLE.styling.defaultRadius)
-  draw.setDraw(app.map)
+  addGhfdbToMap(
+    maplibre.map,
+    ghfdb.geojson,
+    CIRCLE.styling.defaultColor,
+    CIRCLE.styling.defaultRadius
+  )
+  draw.setDraw(maplibre.map)
 
   await schema.initSchema(SCHEMA.R2024.url)
   console.log(schema.data)
@@ -41,14 +47,14 @@ onMounted(async () => {
   <div class="wrapper vstack w-100 vh-100">
     <MapView />
     <CursorLocation />
-    <PointAttributeTablePopup v-if="app.controls" />
+    <PointAttributeTablePopup v-if="maplibre.controls" />
     <PanelSwitcherButtonGroup />
-    <LegendControlPanel v-if="app.controls" />
-    <Offcanvase v-if="app.selectedPanel">
-      <!-- <LayerPanelLayout v-if="app.selectedPanel.id == 'layers'" /> -->
-      <FilterPanelLayout v-if="app.selectedPanel.id == 'filter'" />
-      <StatisticsPanelLayout v-if="app.selectedPanel.id == 'statistics'" />
-      <AnalysisPanelLayout v-if="app.selectedPanel.id == 'analysis'" />
+    <LegendControlPanel v-if="maplibre.controls" />
+    <Offcanvase v-if="panelSwitcher.selected">
+      <!-- <LayerPanelLayout v-if="panelSwitcher.selected.id == 'layers'" /> -->
+      <FilterPanelLayout v-if="panelSwitcher.selected.id == 'filter'" />
+      <StatisticsPanelLayout v-if="panelSwitcher.selected.id == 'statistics'" />
+      <AnalysisPanelLayout v-if="panelSwitcher.selected.id == 'analysis'" />
     </Offcanvase>
   </div>
 </template>

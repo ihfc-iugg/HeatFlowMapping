@@ -1,7 +1,7 @@
 import { describe, beforeEach, it, expect } from 'vitest'
 
 import { setActivePinia, createPinia } from 'pinia'
-import { useFilterStore } from '@/features/attributeFilter/stores/attributeFilter'
+import { useFilterStore } from '@/shared/stores/attributeFilter'
 
 describe('Filter Store', () => {
   beforeEach(() => {
