@@ -1,16 +1,20 @@
 import { defineStore } from 'pinia'
-import { computed } from 'vue'
+import { computed, ref, watch, shallowRef, toRaw } from 'vue'
 import { v4 as uuidv4 } from 'uuid'
-import { useApplicationStore } from '@/core/stores/app'
 import { useGHFDBStore } from '@/shared/stores/ghfdb'
 import { getRange, getNumberValues } from '@/domain/ghfdb/properties'
 
 export const useAttributeFilterStore = defineStore('filter', () => {
-  const app = useApplicationStore()
+  const container = ref({})
   const ghfdb = useGHFDBStore()
   const limit = computed(() => {
-    return Object.keys(app.attributeFilter).length < 10 ? false : true
+    return Object.keys(container).length < 10 ? false : true
   })
+  const expressions = computed(() =>
+    Object.values(container.value)
+      .map((filter) => toRaw(filter.expression))
+      .filter((expr) => toRaw(expr) !== null || (Array.isArray(expr) && expr.length > 0))
+  )
 
   /**
    * @description adds a new filter to the filters object.
@@ -20,12 +24,13 @@ export const useAttributeFilterStore = defineStore('filter', () => {
   function addFilterObject() {
     const uuid = uuidv4()
     const values = getNumberValues(ghfdb.geojson, 'q')
-    app.attributeFilter[uuid] = {
+    const filter = {
       property: 'q', // default value
       dataType: 'number', // default value
       values: getRange(values), // default value
       expression: null
     }
+    container.value[uuid] = filter
     return uuid
   }
 
@@ -35,7 +40,7 @@ export const useAttributeFilterStore = defineStore('filter', () => {
    * @param {String} category - 'attributeFilter' or 'locationFilter'
    */
   function removeFilterObject(uuid) {
-    delete app.attributeFilter[uuid]
+    delete container.value[uuid]
   }
 
   /**
@@ -43,12 +48,14 @@ export const useAttributeFilterStore = defineStore('filter', () => {
    * @param {String} uuid
    */
   function resetFilterObject(uuid) {
-    app.attributeFilter[uuid].values = null
-    app.attributeFilter[uuid].expression = null
+    container.value[uuid].values = null
+    container.value[uuid].expression = null
   }
 
   return {
+    container,
     limit,
+    expressions,
     addFilterObject,
     removeFilterObject,
     resetFilterObject

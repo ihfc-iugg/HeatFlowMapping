@@ -1,20 +1,20 @@
 <script setup>
 import { defineProps } from 'vue'
-import { useAttributeFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '@/shared/stores/attributeFilter'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 
 const props = defineProps({
   uuid: { type: String, required: true }
 })
 
-const filter = useAttributeFilterStore()
+const attributeFilter = useAttributeFilterStore()
 </script>
 
 <template>
   <div class="pt-0" :id="props.id + '-remove'">
     <button
       class="btn rounded-pill btn-outline-success"
-      @click="filter.removeFilterObject(props.uuid)"
+      @click="attributeFilter.removeFilterObject(props.uuid)"
     >
       <TrashSVG />
     </button>

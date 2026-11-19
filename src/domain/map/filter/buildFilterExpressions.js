@@ -45,3 +45,16 @@ export function buildWithinFilterExpression(feature) {
 
   return expression
 }
+
+/**
+ * @description Combine filter expressions with AND.
+ * @param {Array<Array|null|undefined>} expressions
+ * @returns {Array|null} a MapLibre expression, or null to clear the filter
+ */
+export function composeFilterExpression(expressions) {
+  const active = expressions.filter(Boolean)
+
+  if (active.length === 0) return null
+  if (active.length === 1) return active[0]
+  return ['all', ...active]
+}

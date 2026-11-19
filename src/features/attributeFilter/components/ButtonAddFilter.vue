@@ -1,16 +1,18 @@
 <script setup>
-import { useAttributeFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '@/shared/stores/attributeFilter'
 
-const filter = useAttributeFilterStore()
+const attributeFilter = useAttributeFilterStore()
 </script>
 
 <template>
-  <label for="add-filter-btn" v-if="filter.limit">You reached the max number of filters</label>
-  <div class="d-grid justify-content-md-center" v-if="!filter.limit">
+  <label for="add-filter-btn" v-if="attributeFilter.limit"
+    >You reached the max number of filters</label
+  >
+  <div class="d-grid justify-content-md-center" v-if="!attributeFilter.limit">
     <button
       type="button"
       class="btn rounded-pill btn-outline-success"
-      @click="filter.addFilterObject()"
+      @click="attributeFilter.addFilterObject()"
     >
       <small>+ Add Filter</small>
     </button>

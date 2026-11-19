@@ -1,5 +1,5 @@
 <script setup>
-import { useSpatialFilterStore } from '../stores/spatialFilter'
+import { useSpatialFilterStore } from '@/shared/stores/spatialFilter'
 
 const spatialfilter = useSpatialFilterStore()
 </script>

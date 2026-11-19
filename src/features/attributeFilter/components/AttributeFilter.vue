@@ -3,16 +3,16 @@ import AccordionItem from '@/shared/components/ui/AccordionItem.vue'
 import ButtonAddFilter from './ButtonAddFilter.vue'
 import FilterElement from './FilterElement.vue'
 
-import { useApplicationStore } from '@/core/stores/app.js'
+import { useAttributeFilterStore } from '@/shared/stores/attributeFilter.js'
 
-const app = useApplicationStore()
+const attributeFilter = useAttributeFilterStore()
 </script>
 
 <template>
   <AccordionItem title="Attribute Filter" id="attribute-filter">
     <FilterElement
       class="mb-1"
-      v-for="(value, key) in app.attributeFilter"
+      v-for="(value, key) in attributeFilter.container"
       :key="key"
       :uuid="key"
       :filter-obj="value"

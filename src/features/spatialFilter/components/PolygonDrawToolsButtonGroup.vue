@@ -1,6 +1,7 @@
 <script setup>
-import { useSpatialFilterStore } from '../stores/spatialFilter'
-import { useApplicationStore } from '@/core/stores/app'
+import { useSpatialFilterStore } from '@/shared/stores/spatialFilter'
+import { useMaplibreStore } from '@/shared/stores/maplibre'
+import { useDrawStore } from '@/shared/stores/draw'
 import BoundingBoxSVG from '@/shared/assets/icons/bounding-box-circles-bootstrap.svg'
 import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
@@ -8,16 +9,17 @@ import { removePrevious, getFeature } from '../service'
 import { buildWithinFilterExpression } from '@/domain/map/filter/buildFilterExpressions'
 
 const spatialFilter = useSpatialFilterStore()
-const app = useApplicationStore()
-const featureInfoControl = app.controls.get('featureInfo')
+const maplibre = useMaplibreStore()
+const draw = useDrawStore()
+const featureInfoControl = maplibre.controls.get('featureInfo')
 
 /**
  * @description
  */
 function onDelete() {
-  const polygonID = app.spatialFilter[spatialFilter.uuid].drawId
-  app.draw.deselectFeature(polygonID)
-  app.draw.removeFeatures([polygonID])
+  const polygonID = spatialFilter.container[spatialFilter.uuid].drawId
+  draw.tools.deselectFeature(polygonID)
+  draw.tools.removeFeatures([polygonID])
   spatialFilter.resetFilterObject()
 }
 
@@ -27,25 +29,24 @@ function onDelete() {
  * @param {Array} features
  */
 function onFinish(id, features) {
-  app.spatialFilter[spatialFilter.uuid].feature = getFeature(id, features)
-  app.spatialFilter[spatialFilter.uuid].expression = buildWithinFilterExpression(
-    app.spatialFilter[spatialFilter.uuid].feature
-  )
+  const feature = getFeature(id, features)
+  const expression = buildWithinFilterExpression(feature)
+  spatialFilter.setFilter(spatialFilter.uuid, feature, expression)
 }
 
 /**
  * @description Logic for drawing polygons.
  *
  */
-app.draw.on('finish', (id, context) => {
-  const features = app.draw.getSnapshot()
+draw.tools.on('finish', (id, context) => {
+  const features = draw.tools.getSnapshot()
   const feature = features.filter((feature) => feature.id === id)[0]
   if (feature.geometry.type === 'Polygon') {
     if (context.action === 'draw') {
-      removePrevious(id, features, app.draw)
+      removePrevious(id, features, draw.tools)
       spatialFilter.setDrawID(id)
       onFinish(id, features)
-      app.draw.setMode('select')
+      draw.tools.setMode('select')
     } else if (context.action === 'dragFeature') {
       onFinish(id, features)
     } else if (context.action === 'dragCoordinate') {
@@ -78,7 +79,7 @@ app.draw.on('finish', (id, context) => {
         class="btn btn-outline-success"
         for="btnFilterradio1"
         title="Draw Polygon"
-        @click="(spatialFilter.addFilterObject(), app.draw.setMode('polygon'))"
+        @click="(spatialFilter.addFilterObject(), draw.tools.setMode('polygon'))"
       >
         <BoundingBoxSVG />
       </label>
@@ -94,7 +95,7 @@ app.draw.on('finish', (id, context) => {
         class="btn btn-outline-success"
         for="btnFilterradio2"
         title="Select Polygon"
-        @click="app.draw.setMode('select')"
+        @click="draw.tools.setMode('select')"
       >
         <HandIndexSVG />
       </label>

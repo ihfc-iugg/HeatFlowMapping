@@ -1,29 +1,43 @@
 <script setup>
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, computed, watch } from 'vue'
 
 import MapControls from './MapControls.vue'
 import MapLayers from './MapLayers.vue'
 
-import { useMapStore } from '../stores/map.js'
-import { useApplicationStore } from '@/core/stores/app.js'
+import { useMaplibreStore } from '@/shared/stores/maplibre.js'
 import { initMap } from '@/domain/map/maplibregl.js'
 import 'maplibre-gl-layer-control/style.css'
 import { MAP } from '@/shared/constants/application.js'
+import { useAttributeFilterStore } from '@/shared/stores/attributeFilter.js'
+import { useSpatialFilterStore } from '@/shared/stores/spatialFilter.js'
+import { GHFDB } from '@/shared/constants/geoData.js'
+import { composeFilterExpression } from '@/domain/map/filter/buildFilterExpressions.js'
 
-const mapStore = useMapStore()
-const app = useApplicationStore()
+const maplibre = useMaplibreStore()
+const attributeFilter = useAttributeFilterStore()
+const spatialFilter = useSpatialFilterStore()
 
-/**@description */
+const expressions = computed(() => [...attributeFilter.expressions, ...spatialFilter.expressions])
+
+watch(expressions, (value) => {
+  const expr = composeFilterExpression(value)
+
+  maplibre.map.setFilter(GHFDB.R2024.id, expr)
+})
+
+/**
+ * @description
+ */
 onMounted(() => {
-  mapStore.map = initMap(MAP.divID)
+  maplibre.map = initMap(MAP.divID)
 })
 
 /**
  * @description
  */
 onUnmounted(() => {
-  mapStore.removeMap()
-  app.map = null
+  maplibre.removeMap()
+  maplibre.map = null
 })
 </script>
 
@@ -34,8 +48,8 @@ onUnmounted(() => {
     style="background-color: black"
     ref="mapDivID"
   >
-    <MapControls v-if="app.map" />
-    <MapLayers v-if="app.map" />
+    <MapControls v-if="maplibre.map" />
+    <MapLayers v-if="maplibre.map" />
   </div>
 </template>
 

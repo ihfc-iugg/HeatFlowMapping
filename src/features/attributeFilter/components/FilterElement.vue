@@ -7,7 +7,7 @@ import SelectProperty from '@/shared/components/ui/SelectProperty.vue'
 import MultiSelectPropertyValues from './MultiSelectPropertyValues.vue'
 import RangeSlider from './RangeSlider.vue'
 
-import { useAttributeFilterStore } from '../stores/attributeFilter.js'
+import { useAttributeFilterStore } from '@/shared/stores/attributeFilter'
 import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 import { useSchemaStore } from '@/shared/stores/schema.js'
 import {
@@ -17,7 +17,7 @@ import {
   getNumberValues
 } from '@/domain/ghfdb/properties.js'
 
-const filter = useAttributeFilterStore()
+const attributeFilter = useAttributeFilterStore()
 const schema = useSchemaStore()
 const ghfdb = useGHFDBStore()
 const options = ref(null)
@@ -42,7 +42,7 @@ function handleSelection(property, dataType) {
 watch(
   () => props.filterObj.property,
   () => {
-    filter.resetFilterObject(props.uuid)
+    attributeFilter.resetFilterObject(props.uuid)
     const dataType = props.filterObj.dataType
     const property = props.filterObj.property
 

@@ -1,10 +1,10 @@
 <script setup>
 import { defineProps, watch } from 'vue'
 import VueMultiselect from 'vue-multiselect/src/Multiselect.vue'
-import { useAttributeFilterStore } from '../stores/attributeFilter'
+import { useAttributeFilterStore } from '@/shared/stores/attributeFilter'
 import { buildInFilterExpression } from '@/domain/map/filter/buildFilterExpressions'
 
-const filter = useAttributeFilterStore()
+const attributeFilter = useAttributeFilterStore()
 
 const props = defineProps({
   uuid: { type: String, required: true },
@@ -24,7 +24,7 @@ watch(
     if (values.length) {
       props.filterObj.expression = buildInFilterExpression(property, values)
     } else {
-      filter.resetFilterObject(props.uuid)
+      attributeFilter.resetFilterObject(props.uuid)
     }
   }
 )
