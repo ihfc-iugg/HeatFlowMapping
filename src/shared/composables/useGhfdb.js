@@ -1,6 +1,7 @@
 import { getGhfdbFromAPI, csv2JSON, json2GeoJSON } from '@/domain/ghfdb/loadGhfdbFromCsv'
 import { useIndexDB } from '@/shared/composables/useIndexDB'
 import { GHFDB } from '../constants/geoData'
+import { DATASCHEMA } from '../constants/schema'
 
 const { getData, saveData } = useIndexDB()
 
@@ -20,7 +21,7 @@ export function useGhfdb() {
         // indexDB.hasGHFDB = false
         const strValues = await getGhfdbFromAPI(GHFDB.R2024.url)
         const json = await csv2JSON(strValues)
-        geojson = json2GeoJSON(json.data, SCHEMA.R2024.parentProperties)
+        geojson = json2GeoJSON(json.data, DATASCHEMA.R2024.parentProperties)
         saveData('ghfdbDatabase', 'ghfdbStore', {
           id: GHFDB.R2024.id,
           release: GHFDB.R2024.release, // store version of release to query if data in DB is up to date

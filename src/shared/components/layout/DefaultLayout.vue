@@ -19,7 +19,7 @@ import { useGHFDBStore } from '@/shared/stores/ghfdb.js'
 import { usePanelSwitcherStore } from '@/shared/stores/panelSwitcher.js'
 
 import { CIRCLE } from '@/shared/constants/application.js'
-import { SCHEMA } from '@/shared/constants/schema.js'
+import { DATASCHEMA } from '@/shared/constants/schema.js'
 
 const schema = useSchemaStore()
 const panelSwitcher = usePanelSwitcherStore()
@@ -38,7 +38,7 @@ onMounted(async () => {
   )
   draw.setDraw(maplibre.map)
 
-  await schema.initSchema(SCHEMA.R2024.url)
+  await schema.initSchema(DATASCHEMA.R2024.url)
   console.log(schema.data)
 })
 </script>

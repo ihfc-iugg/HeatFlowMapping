@@ -1,6 +1,6 @@
 import schemaUrl from '@/shared/assets/data/Heatflow_worldAPI_Hardcoded.yaml?url'
 
-export const SCHEMA = Object.freeze({
+export const DATASCHEMA = Object.freeze({
   R2024: {
     id: 'R2024',
     url: schemaUrl,
