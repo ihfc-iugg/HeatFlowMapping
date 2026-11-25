@@ -18,13 +18,26 @@ export const useCrossSectionStore = defineStore('Cross Section Store', () => {
   const orientedBBoxLabelId = ref('orientedBBoxLabel')
   const hasPopup = ref(false)
 
+  /**
+   * @description
+   * @returns {Object} start point of cross section
+   */
   const startPnt = computed(() => {
     if (lineString.value) return point(lineString.value.geometry.coordinates[0])
   })
+
+  /**
+   * @description
+   * @returns {Object} end point of cross section
+   */
   const endPnt = computed(() => {
     if (lineString.value) return point(lineString.value.geometry.coordinates[1])
   })
 
+  /**
+   * @description
+   * @returns {number}
+   */
   const bearing = computed(() => {
     if (startPnt.value && endPnt.value) return bearingTurfJS(startPnt.value, endPnt.value)
   })
@@ -43,7 +56,7 @@ export const useCrossSectionStore = defineStore('Cross Section Store', () => {
 
   /**
    * @description
-   * @returns {}
+   * @returns {Array} Array of ordered points from start to end
    */
   const orderedPntsWithinBBox = computed(() => {
     if (orientedBBox)
@@ -53,7 +66,8 @@ export const useCrossSectionStore = defineStore('Cross Section Store', () => {
   })
 
   /**
-   *
+   * @description
+   * @returns {Set} ids of points within the polygon
    */
   const idsOfPntWithin = computed(() => {
     return extractIds(orderedPntsWithinBBox.value)

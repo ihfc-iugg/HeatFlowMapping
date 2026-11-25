@@ -1,4 +1,4 @@
-import { buildPaintProperty } from '@/domain/map/styling/buildPaintProerty'
+import { buildPaintProperty } from '@/domain/maplibre/styling/paint/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring'
 import { useSchemaStore } from '@/shared/stores/schema'
@@ -41,7 +41,6 @@ export function useLayerColoring() {
     }
 
     map.setPaintProperty(GHFDB.R2024.id, 'circle-color', paintProperty)
-    // paintPropertyObserver.notify(paintProperty)
 
     return paintProperty
   }

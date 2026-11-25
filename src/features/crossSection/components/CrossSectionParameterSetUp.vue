@@ -3,7 +3,7 @@ import SelectProperty from '@/shared/components/ui/SelectProperty.vue'
 import { useCrossSectionStore } from '../stores/crossSection'
 import { removeLayerAndSource, addOrientedBBoxToMap } from '../service'
 import { useMaplibreStore } from '@/shared/stores/maplibre'
-import { buildCasePaintProperty } from '@/domain/map/styling/buildPaintProerty'
+import { buildCasePaintProperty } from '@/domain/maplibre/styling/paint/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 

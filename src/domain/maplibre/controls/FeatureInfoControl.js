@@ -17,7 +17,7 @@ export class FeatureInfoControl {
   eventTarget = new EventTarget()
 
   /**
-   *
+   * @description
    * @param {Object} options
    */
   constructor(options) {
@@ -32,7 +32,7 @@ export class FeatureInfoControl {
     }
   }
   /**
-   *
+   * @description
    * @param {Map} map
    * @returns {HTMLElement}
    */

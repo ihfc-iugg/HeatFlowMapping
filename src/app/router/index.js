@@ -1,27 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import LayerPanelLayout from '@/core/views/LayerPanelLayout.vue'
-import FilterPanelLayout from '@/core/views/FilterPanelLayout.vue'
-// import HomeView from '../views/HomeView.vue'
 
 const routes = [
-  // {
-  //   path: '/',
-  //   name: 'home',
-  //   component: HomeView
-  // },
+  {
+    path: '/',
+    name: 'Home',
+    component: () => import('@/shared/components/layout/DefaultLayout.vue')
+  },
   {
     path: '/filter',
-    name: 'filter',
-    component: FilterPanelLayout
+    name: 'Filter',
+    component: () => import('@/shared/components/layout/FilterPanelLayout.vue')
+  },
+  {
+    path: '/statistics',
+    name: 'Statistics',
+    component: () => import('@/shared/components/layout/StatisticsPanelLayout.vue')
+  },
+  {
+    path: '/analysis',
+    name: 'Analysis',
+    component: () => import('@/shared/components/layout/AnalysisPanelLayout.vue')
   }
-  // {
-  //   path: '/about',
-  //   name: 'about',
-  //   // route level code-splitting
-  //   // this generates a separate chunk (about.[hash].js) for this route
-  //   // which is lazy-loaded when the route is visited.
-  //   component: () => import('../views/About.vue')
-  // }
 ]
 
 const router = createRouter({

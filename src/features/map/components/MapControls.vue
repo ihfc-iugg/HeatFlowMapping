@@ -2,15 +2,14 @@
 import { onMounted } from 'vue'
 
 import { ScaleControl, FullscreenControl, NavigationControl, GlobeControl } from 'maplibre-gl'
-import { FeatureInfoControl } from '@/domain/map/controls/FeatureInfoControl.js'
-import { LegendControl } from '@/domain/map/controls/LegendControl.js'
+import { FeatureInfoControl } from '@/domain/maplibre/controls/FeatureInfoControl.js'
+import { LegendControl } from '@/domain/maplibre/controls/LegendControl.js'
 
 import { useMaplibreStore } from '@/shared/stores/maplibre.js'
-import { createControlRegistry } from '@/domain/map/controls/controlsRegistry.js'
+import { createControlRegistry } from '@/domain/maplibre/controls/controlsRegistry.js'
 import { LayerControl } from 'maplibre-gl-layer-control'
-import 'maplibre-gl-layer-control/style.css'
 import { GHFDB } from '@/shared/constants/geoData.js'
-import { createWHFDBAdapter } from '@/domain/map/controls/layerControlSetUp.js'
+import { createWHFDBAdapter } from '@/domain/maplibre/controls/layerControlSetUp.js'
 
 const maplibre = useMaplibreStore()
 const BASEMAP_STYLE_URL = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'

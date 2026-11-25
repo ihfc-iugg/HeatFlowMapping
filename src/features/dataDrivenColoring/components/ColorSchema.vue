@@ -22,18 +22,6 @@ const dataDriven = useDataDrivenColoringStore()
 
 /**
  * @description
- * @param {String} schema
- */
-function setColorPalette(schema) {
-  console.log('setcolorpalette schema')
-  console.log(schema)
-  if (schema) {
-    dataDriven.selectedColorSchema = schema
-  }
-}
-
-/**
- * @description
  * @param {String} newSchema
  * @param {String} rgba
  */
@@ -65,7 +53,7 @@ watch(
   () => props.natureOfData,
   () => {
     //if nature of data is changing, adjust the related color palettes
-    dataDriven.selectedColorSchema = colorbrewer.schemeGroups[props.natureOfData][0]
+    dataDriven.setColorSchema(colorbrewer.schemeGroups[props.natureOfData][0])
     handleHighlightedSchema(dataDriven.selectedColorSchema, 'rgba(227,30,36,0.4)')
   }
 )
@@ -84,7 +72,7 @@ onMounted(() => {
     <div
       v-for="schema in colorbrewer.schemeGroups[props.natureOfData]"
       :id="schema"
-      @click="setColorPalette(schema)"
+      @click="dataDriven.setColorSchema(schema)"
     >
       <svg
         class="m-1"

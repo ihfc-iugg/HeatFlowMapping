@@ -8,11 +8,7 @@ export function useColorbrewer() {
    * @returns {Object}
    */
   function getSchemaColors(colorSchema, nrOfClasses) {
-    console.log('getSchemaCOlor nrOfClass')
-    console.log(nrOfClasses)
     try {
-      console.log('getSchemaCOlor colorbrewer')
-      console.log(colorbrewer[colorSchema][nrOfClasses])
       return colorbrewer[colorSchema][nrOfClasses]
     } catch (error) {
       console.log(error)

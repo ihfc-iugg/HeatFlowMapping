@@ -37,7 +37,7 @@ const tempProfile = useTemperatureProfileStore()
         </div>
       </div>
       <div class="col p-2 w-100">
-        <AttributionBtn :id="CRUST1.general.id" />
+        <!-- <AttributionBtn :id="CRUST1.general.id" /> -->
       </div>
     </div>
 
@@ -71,7 +71,7 @@ const tempProfile = useTemperatureProfileStore()
   </div>
 
   <Teleport to=".offcanvas">
-    <AttributionCard :layer="CRUST1.general" />
+    <!-- <AttributionCard :layer="CRUST1.general" /> -->
     <AttributionCard :layer="NOAA.noaa" />
   </Teleport>
 </template>

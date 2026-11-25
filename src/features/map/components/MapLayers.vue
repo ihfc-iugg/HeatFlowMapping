@@ -1,8 +1,8 @@
-<script setup>
+<!-- <script setup>
 import { onMounted } from 'vue'
 import { useMaplibreStore } from '@/shared/stores/maplibre'
 import 'maplibre-gl-layer-control/style.css'
-import { createLayerRegistry } from '@/domain/map/layerRegistry.js'
+import { createLayerRegistry } from '@/domain/maplibre/layer/layerRegistry.js'
 import { BASEMAPS } from '@/shared/constants/geoData.js'
 
 const maplibre = useMaplibreStore()
@@ -22,4 +22,4 @@ onMounted(() => {
   <div></div>
 </template>
 
-<style scoped></style>
+<style scoped></style> -->

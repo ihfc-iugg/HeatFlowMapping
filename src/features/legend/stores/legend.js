@@ -1,7 +1,10 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
-import { extractProperty, parseExpression } from '@/domain/map/styling/parsePaintProperty'
+import {
+  extractProperty,
+  parseExpression
+} from '@/domain/maplibre/styling/paint/parsePaintProperty'
 import { getRange, aggregateValues } from '@/domain/ghfdb/properties'
 import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { useGHFDBStore } from '@/shared/stores/ghfdb'

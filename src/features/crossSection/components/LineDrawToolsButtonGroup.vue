@@ -10,7 +10,7 @@ import { useCrossSectionStore } from '../stores/crossSection'
 import { useMaplibreStore } from '@/shared/stores/maplibre'
 import { useDrawStore } from '@/shared/stores/draw'
 import { removeLayerAndSource, addLineStringLable, addOrientedBBoxToMap } from '../service'
-import { buildCasePaintProperty } from '@/domain/map/styling/buildPaintProerty'
+import { buildCasePaintProperty } from '@/domain/maplibre/styling/paint/buildPaintProerty'
 import { GHFDB } from '@/shared/constants/geoData'
 import { CIRCLE } from '@/shared/constants/application'
 

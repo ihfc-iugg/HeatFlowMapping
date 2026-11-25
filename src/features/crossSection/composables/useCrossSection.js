@@ -1,8 +1,7 @@
 import { useSchemaStore } from '@/shared/stores/schema'
 
 /**
- *
- * @returns
+ * @description
  */
 export function useCrossSection() {
   const schema = useSchemaStore()

@@ -6,7 +6,7 @@ import BoundingBoxSVG from '@/shared/assets/icons/bounding-box-circles-bootstrap
 import HandIndexSVG from '@/shared/assets/icons/hand-index-bootstrap.svg'
 import TrashSVG from '@/shared/assets/icons/trash-bootstrap.svg'
 import { removePrevious, getFeature } from '../service'
-import { buildWithinFilterExpression } from '@/domain/map/filter/buildFilterExpressions'
+import { buildWithinFilterExpression } from '@/domain/maplibre/styling/filter/buildFilterExpressions'
 
 const spatialFilter = useSpatialFilterStore()
 const maplibre = useMaplibreStore()

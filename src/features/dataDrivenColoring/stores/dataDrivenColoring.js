@@ -34,6 +34,16 @@ export const useDataDrivenColoringStore = defineStore('Data driven coloring', ()
     if (values.value) return getRange(values.value)
   })
 
+  /**
+   * @description
+   * @param {String} schema
+   */
+  function setColorSchema(schema) {
+    if (schema) {
+      selectedColorSchema.value = schema
+    }
+  }
+
   return {
     property,
     dataType,
@@ -43,6 +53,7 @@ export const useDataDrivenColoringStore = defineStore('Data driven coloring', ()
     selectedColorSchema,
     colors,
     values,
-    range
+    range,
+    setColorSchema
   }
 })

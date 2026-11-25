@@ -2,7 +2,7 @@
 import { defineProps, watch } from 'vue'
 import VueMultiselect from 'vue-multiselect/src/Multiselect.vue'
 import { useAttributeFilterStore } from '@/shared/stores/attributeFilter'
-import { buildInFilterExpression } from '@/domain/map/filter/buildFilterExpressions'
+import { buildInFilterExpression } from '@/domain/maplibre/styling/filter/buildFilterExpressions'
 
 const attributeFilter = useAttributeFilterStore()
 
