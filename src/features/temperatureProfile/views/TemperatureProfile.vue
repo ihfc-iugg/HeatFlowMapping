@@ -21,14 +21,14 @@ const { bootstrapping } = useBootstrapping()
 
 const tempProfile = useTemperatureProfileStore()
 
-const wmsUrl = ref(CRUST1.general.wmsUrl)
+const wmsUrl = ref('https://sdi.gfz.de/geoserver/ows')
 const crs = ref('EPSG:4326')
 const layers = ref([
-  CRUST1.ice,
-  CRUST1.water,
-  CRUST1.upper_crust,
-  CRUST1.middle_crust,
-  CRUST1.lower_crust
+  CRUST1.ICE,
+  CRUST1.WATER,
+  CRUST1.UPPER_CRUST,
+  CRUST1.MIDDLE_CRUST,
+  CRUST1.LOWER_CRUST
 ])
 
 /**
@@ -83,7 +83,9 @@ watch(
           point
         )
 
-        const dZ = featureCollection.features[0].properties.GRAY_INDEX * 1000 //km to m
+        const dZ = featureCollection.features[0]
+          ? featureCollection.features[0].properties.GRAY_INDEX * 1000
+          : undefined //km to m
         if (dZ || dZ > 0) {
           tempProfile.addLayer(null, null, null, null, 2.3, dZ, 2, layer.id, COLORS[ix])
         }

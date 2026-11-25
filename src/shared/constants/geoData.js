@@ -132,68 +132,65 @@ export const BASEMAPS = Object.freeze({
 })
 
 export const CRUST1 = Object.freeze({
-  general: {
-    id: 'crust1_general',
-    title: 'CRUST1.0 Crustal Model',
-    wmsUrl: 'https://sdi.gfz.de/geoserver/ows',
-    cardImage: '',
-    tiles: '',
-    attribution:
-      'Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013.<br/> https://igppweb.ucsd.edu/~gabi/rem.html; '
-  },
-  ice: {
-    id: 'ice',
+  ICE: {
+    id: 'ICE',
     title: 'CRUST1.0 Ice Thickness',
     // wmsLayer: 'geonode:crust1_rho_r01_ice_thickness',
     wmsLayer: 'geonode:crust1_rho_r01_ice_thickness_epsg3857',
-    cardImage:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_ice_thickness/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png',
-    tiles:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_ice_thickness/EPSG:3857x2/EPSG:3857x2:{z}/{x}/{y}?format=image/png',
+    // url: 'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_ice_thickness/EPSG:3857x2/EPSG:3857x2:{z}/{y}/{x}?format=image/png',
+    url: 'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_ice_thickness_epsg3857/EPSG:3857/EPSG:3857:{z}/{y}/{x}?format=image/png',
+    sourceType: 'raster',
+    layerType: 'raster',
+    paint: {},
+    layout: { visibility: 'none' },
     attribution:
       'Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013. <br/> https://igppweb.ucsd.edu/~gabi/rem.html; '
   },
-  water: {
-    id: 'water',
+  WATER: {
+    id: 'WATER',
     title: 'CRUST1.0 Water Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_water_thickness_epsg3857',
-    cardImage:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_water_thickness/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png',
-    tiles:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_water_thickness/EPSG:3857x2/EPSG:3857x2:{z}/{x}/{y}?format=image/png',
+    url: 'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_water_thickness_epsg3857/EPSG:3857x2/EPSG:3857x2:{z}/{y}/{x}?format=image/png',
+    sourceType: 'raster',
+    layerType: 'raster',
+    paint: {},
+    layout: { visibility: 'none' },
     attribution:
       'Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013. <br/> https://igppweb.ucsd.edu/~gabi/rem.html; '
   },
-  upper_crust: {
-    id: 'upper_crust',
+  UPPER_CRUST: {
+    id: 'UPPER_CRUST',
     title: 'CRUST1.0 Upper Crust Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_upper_crust_thickness_epsg3857',
-    cardImage:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_upper_crust_thickness/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png',
-    tiles:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_upper_crust_thickness/EPSG:3857x2/EPSG:3857x2:{z}/{x}/{y}?format=image/png',
+    url: 'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_upper_crust_thickness_epsg3857/EPSG:3857x2/EPSG:3857x2:{z}/{y}/{x}?format=image/png',
+    sourceType: 'raster',
+    layerType: 'raster',
+    paint: {},
+    layout: { visibility: 'none' },
     attribution:
       'https://igppweb.ucsd.edu/~gabi/rem.html; Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013.'
   },
-  middle_crust: {
-    id: 'middle_crust',
+  MIDDLE_CRUST: {
+    id: 'MIDDLE_CRUST',
     title: 'CRUST1.0 Middle Crust Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_middle_crust_thickness_epsg3857',
-    cardImage:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_middle_crust_thickness/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png',
-    tiles:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_middle_crust_thickness/EPSG:3857x2/EPSG:3857x2:{z}/{x}/{y}?format=image/png',
+    url: 'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_middle_crust_thickness_epsg3857/EPSG:3857x2/EPSG:3857x2:{z}/{y}/{x}?format=image/png',
+    sourceType: 'raster',
+    layerType: 'raster',
+    paint: {},
+    layout: { visibility: 'none' },
     attribution:
       'https://igppweb.ucsd.edu/~gabi/rem.html; Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013.'
   },
-  lower_crust: {
-    id: 'lower_crust',
+  LOWER_CRUST: {
+    id: 'LOWER_CRUST',
     title: 'CRUST1.0 Lower Crust Thickness',
     wmsLayer: 'geonode:crust1_rho_r01_lower_crust_thickness_epsg3857',
-    cardImage:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_lower_crust_thickness/EPSG:3857x2/EPSG:3857x2:0/0/0?format=image/png',
-    tiles:
-      'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_lower_crust_thickness/EPSG:3857x2/EPSG:3857x2:{z}/{x}/{y}?format=image/png',
+    url: 'https://sdi.gfz.de/geoserver/gwc/service/wmts/rest/geonode:crust1_rho_r01_lower_crust_thickness_epsg3857/EPSG:3857x2/EPSG:3857x2:{z}/{y}/{x}?format=image/png',
+    sourceType: 'raster',
+    layerType: 'raster',
+    paint: {},
+    layout: { visibility: 'none' },
     attribution:
       'https://igppweb.ucsd.edu/~gabi/rem.html; Laske, G., Masters., G., Ma, Z. and Pasyanos, M., Update on CRUST1.0 - A 1-degree Global Model of Earths Crust, Geophys. Res. Abstracts, 15, Abstract EGU2013-2658, 2013.'
   }

@@ -11,7 +11,7 @@ import { MAP } from '@/shared/constants/application.js'
 import { useAttributeFilterStore } from '@/shared/stores/attributeFilter.js'
 import { useSpatialFilterStore } from '@/shared/stores/spatialFilter.js'
 import { GHFDB } from '@/shared/constants/geoData.js'
-import { composeFilterExpression } from '@/domain/map/filter/buildFilterExpressions.js'
+import { BASEMAPS, CRUST1 } from '@/shared/constants/geoData.js'
 
 const maplibre = useMaplibreStore()
 const attributeFilter = useAttributeFilterStore()
