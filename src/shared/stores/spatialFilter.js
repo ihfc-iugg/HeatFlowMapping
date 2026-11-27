@@ -51,6 +51,14 @@ export const useSpatialFilterStore = defineStore('Spatial filter', () => {
 
   /**
    * @description
+   */
+  function removeFilter() {
+    delete container.value[uuid.value]
+    console.log(container.value)
+  }
+
+  /**
+   * @description
    * @param {*} id
    * @returns
    */
@@ -69,6 +77,7 @@ export const useSpatialFilterStore = defineStore('Spatial filter', () => {
     addFilterObject,
     setFilter,
     resetFilterObject,
+    removeFilter,
     setDrawID
   }
 })

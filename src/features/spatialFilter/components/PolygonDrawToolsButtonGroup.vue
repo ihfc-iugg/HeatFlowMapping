@@ -17,10 +17,11 @@ const featureInfoControl = maplibre.controls.get('featureInfo')
  * @description
  */
 function onDelete() {
+  if (Object.keys(spatialFilter.container).length === 0) return
   const polygonID = spatialFilter.container[spatialFilter.uuid].drawId
   draw.tools.deselectFeature(polygonID)
   draw.tools.removeFeatures([polygonID])
-  spatialFilter.resetFilterObject()
+  spatialFilter.removeFilter()
 }
 
 /**
@@ -42,6 +43,7 @@ draw.tools.on('finish', (id, context) => {
   const features = draw.tools.getSnapshot()
   const feature = features.filter((feature) => feature.id === id)[0]
   if (feature.geometry.type === 'Polygon') {
+    spatialFilter.addFilterObject()
     if (context.action === 'draw') {
       removePrevious(id, features, draw.tools)
       spatialFilter.setDrawID(id)
@@ -79,7 +81,7 @@ draw.tools.on('finish', (id, context) => {
         class="btn btn-outline-success"
         for="btnFilterradio1"
         title="Draw Polygon"
-        @click="(spatialFilter.addFilterObject(), draw.tools.setMode('polygon'))"
+        @click="draw.tools.setMode('polygon')"
       >
         <BoundingBoxSVG />
       </label>
