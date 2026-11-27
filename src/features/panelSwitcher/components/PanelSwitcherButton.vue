@@ -35,9 +35,9 @@ watch(activeFilter, (newValue) => {
     :id="panel.id"
     :value="panel"
     v-model="panelSwitcher.selected"
-    data-bs-toggle="offcanvas"
-    data-bs-target="#offcanvasPanel"
-    aria-controls="offcanvasPanel"
+    data-bs-toggle="collapse"
+    data-bs-target="#mainSideCard"
+    aria-controls="mainSideCard"
   />
   <label class="btn text-light" :for="panel.id">
     <div class="row d-grid justify-content-md-center">
@@ -54,6 +54,34 @@ watch(activeFilter, (newValue) => {
       <!-- <span class="visually-hidden">unread messages</span> -->
     </span>
   </label>
+
+  <!-- test -->
+
+  <!-- <input
+    type="radio"
+    class="btn-check"
+    name="btn-radio-main-nav-bar"
+    :id="panel.id"
+    :value="panel"
+    v-model="panelSwitcher.selected"
+    data-bs-toggle="offcanvas"
+    data-bs-target="#offcanvasPanel"
+    aria-controls="offcanvasPanel"
+  />
+  <label class="btn text-light" :for="panel.id">
+    <div class="row d-grid justify-content-md-center">
+      <component :is="panel.svg" />
+    </div>
+    <div class="row">
+      <span class="">{{ panel.title }}</span>
+    </div>
+    <span
+      v-if="panel.id === 'filter' && activeFilter > 0"
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+    >
+      {{ activeFilter }}
+    </span>
+  </label> -->
 </template>
 
 <style scoped></style>

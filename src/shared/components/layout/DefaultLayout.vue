@@ -3,7 +3,7 @@ import { onMounted } from 'vue'
 
 import MapView from '@/features/map/components/MapView.vue'
 import PanelSwitcherButtonGroup from '@/features/panelSwitcher/components/PanelSwitcherButtonGroup.vue'
-import Offcanvase from '@/features/offcanvase/components/Offcanvase.vue'
+import SidePanel from '@/features/sidePanel/components/SidePanel.vue'
 import FilterPanelLayout from './FilterPanelLayout.vue'
 import StatisticsPanelLayout from './StatisticsPanelLayout.vue'
 import AnalysisPanelLayout from './AnalysisPanelLayout.vue'
@@ -50,12 +50,12 @@ onMounted(async () => {
     <PointAttributeTablePopup v-if="maplibre.controls" />
     <PanelSwitcherButtonGroup />
     <LegendControlPanel v-if="maplibre.controls" />
-    <Offcanvase v-if="panelSwitcher.selected">
-      <!-- <LayerPanelLayout v-if="panelSwitcher.selected.id == 'layers'" /> -->
+    <SidePanel v-if="panelSwitcher.selected">
+      <LayerPanelLayout v-if="panelSwitcher.selected.id == 'layers'" />
       <FilterPanelLayout v-if="panelSwitcher.selected.id == 'filter'" />
       <StatisticsPanelLayout v-if="panelSwitcher.selected.id == 'statistics'" />
       <AnalysisPanelLayout v-if="panelSwitcher.selected.id == 'analysis'" />
-    </Offcanvase>
+    </SidePanel>
   </div>
 </template>
 
