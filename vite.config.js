@@ -1,47 +1,45 @@
+// vite.config.js
 import { fileURLToPath, URL } from 'node:url'
-
 import vue from '@vitejs/plugin-vue'
-import { polyfillNode } from 'esbuild-plugin-polyfill-node'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import viteCompression from 'vite-plugin-compression'
-// import VueDevTools from 'vite-plugin-vue-devtools'
 import svgLoader from 'vite-svg-loader'
 import { visualizer } from 'rollup-plugin-visualizer'
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  // const env = loadEnv(mode, process.cwd())
+export default defineConfig(({ command }) => {
+  const isBuild = command === 'build'
+  const analyze = process.env.ANALYZE === 'true'
+  const sourcemap = process.env.SOURCEMAP === 'true'
+
   return {
-    // define: {
-    //   'process.env': env
-    // },
-    base: '/HeatFlowMapping', // Use relative paths for assets so we can serve app from subpath (e.g. heatflow.world/map/)
-    assetsInclude: ['**/*.yaml', '**/*.geojson', '**/*.svg'],
-    plugins: [vue(), viteCompression(), svgLoader(), visualizer({ open: true, gzipSize: true })], // VueDevTools()
+    // Must match the path the app is served from, e.g. https://example.com/HeatFlowMapping/
+    base: '/explorer/',
+
+    plugins: [
+      vue(),
+      svgLoader(),
+      isBuild && viteCompression(),
+      analyze && visualizer({ open: true, gzipSize: true, filename: 'dist/stats.html' })
+    ],
+
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url))
       }
     },
-    build: {
-      minify: false,
-      target: 'esnext',
-      sourcemap: false
-    },
-    optimizeDeps: {
-      esbuildOptions: {
-        // Node.js global to browser globalThis
 
-        define: {
-          global: 'globalThis'
-        },
-        // Enable esbuild polyfill plugins
-        plugins: [
-          polyfillNode({
-            buffer: true
-          })
-        ]
-      }
+    define: {
+      global: 'globalThis',
+      'process.env': {}
+    },
+
+    optimizeDeps: {
+      exclude: ['maplibre-gl']
+    },
+
+    build: {
+      target: 'esnext',
+      sourcemap
     }
   }
 })
