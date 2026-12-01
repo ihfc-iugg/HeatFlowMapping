@@ -1,6 +1,7 @@
 <script setup>
-import { ref, defineProps, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import Statistics from 'statistics.js'
+import { useHistrogramStore } from '../store/histogram'
 
 import {
   calcMin,
@@ -12,20 +13,14 @@ import {
   calcStd
 } from '@/domain/ghfdb/properties'
 
-const props = defineProps({
-  data: {
-    type: Array,
-    required: true
-  }
-})
-
+const histogram = useHistrogramStore()
 const stats = ref(null)
 
 /**
  * @description
  */
 onMounted(() => {
-  const dataTable = ref(props.data.filter((n) => n).map((value) => ({ property: value })))
+  const dataTable = ref(histogram.data.filter((n) => n).map((value) => ({ property: value })))
   const columns = ref({
     property: { scale: 'metric' }
   })
@@ -37,11 +32,11 @@ onMounted(() => {
   <tbody>
     <tr>
       <th scope="row">Min</th>
-      <td>{{ calcMin(props.data) }}</td>
+      <td>{{ calcMin(histogram.data) }}</td>
     </tr>
     <tr>
       <th scope="row">Max</th>
-      <td>{{ calcMax(props.data) }}</td>
+      <td>{{ calcMax(histogram.data) }}</td>
     </tr>
     <tr v-if="stats">
       <th scope="row">Mean</th>

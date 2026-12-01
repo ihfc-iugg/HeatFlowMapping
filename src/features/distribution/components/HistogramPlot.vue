@@ -1,75 +1,26 @@
 <script setup>
-import { onMounted, ref, defineProps } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useHistogram } from '../composables/useHistogram'
 import { useSchemaStore } from '@/shared/stores/schema'
+import { useHistrogramStore } from '../store/histogram'
 
-const props = defineProps({
-  data: {
-    type: Array,
-    required: true
-  },
-  property: {
-    type: String,
-    required: true
-  },
-  dataType: {
-    type: String,
-    required: true
-  }
-})
-
-const schema = useSchemaStore()
+const { generatePlotPamareter } = useHistogram()
+const histogram = useHistrogramStore()
 const domId = ref('histogramPlot')
-
-/**
- * @description Plots a histogram of the selected property values.
- * @param {Array} data - The values of the selected property.
- * @param {String} property
- * @param {String} dataType
- */
-async function plotHistogram(data, property, dataType) {
-  const { newPlot } = await import('plotly.js-dist')
-  const trace = {
-    x: data,
-    type: 'histogram',
-    marker: {
-      color: 'rgba(227,30,36,1.0)'
-    }
-  }
-
-  let xText = schema.data.properties[property].title
-  if (dataType === 'number') {
-    xText = xText + ' [' + schema.data.properties[property].units + ']'
-  }
-
-  const layout = {
-    margin: { l: 30, r: 0, t: 10, b: 35 },
-    xaxis: {
-      title: {
-        text: xText,
-        standoff: 15
-      },
-      automargin: true
-    },
-    yaxis: {
-      anchor: 'free',
-      title: {
-        text: 'Number of values'
-      },
-      domain: [0, 0],
-      position: 0.05
-    }
-  }
-
-  const plotData = [trace]
-  newPlot(domId.value, plotData, layout)
-}
+const schema = useSchemaStore()
 
 /**
  * @description
  */
-onMounted(() => {
-  console.log(props)
-  plotHistogram(props.data, props.property, props.dataType)
+onMounted(async () => {
+  const { newPlot } = await import('plotly.js-dist')
+  const [plotData, layout] = generatePlotPamareter(
+    histogram.data,
+    histogram.selectedProperty,
+    histogram.dataType,
+    schema.data
+  )
+  newPlot(domId.value, plotData, layout)
 })
 </script>
 

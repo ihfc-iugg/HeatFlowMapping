@@ -1,16 +1,10 @@
 <script setup>
-import { defineProps } from 'vue'
 import InofoSVG from '@/shared/assets/icons/info-circle-bootstrap.svg'
+import { useHistrogramStore } from '../store/histogram'
+import { useHistogram } from '../composables/useHistogram'
 
-const props = defineProps({ data: { type: Array, required: true } })
-
-/**
- * @description
- * @param {Array} data
- */
-function countNull(data) {
-  return data.length - data.filter((n) => n).length
-}
+const histogram = useHistrogramStore()
+const { countNull } = useHistogram()
 </script>
 
 <template>
@@ -26,7 +20,7 @@ function countNull(data) {
           </template>
         </CTooltip>
       </th>
-      <td>{{ props.data.length }}</td>
+      <td>{{ histogram.data.length }}</td>
     </tr>
     <tr>
       <th scope="row">
@@ -39,7 +33,7 @@ function countNull(data) {
           </template>
         </CTooltip>
       </th>
-      <td>{{ countNull(props.data) }}</td>
+      <td>{{ countNull(histogram.data) }}</td>
     </tr>
   </tbody>
 </template>
