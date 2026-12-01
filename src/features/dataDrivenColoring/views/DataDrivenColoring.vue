@@ -3,7 +3,6 @@ import SelectClassification from '../components/SelectClassification.vue'
 import SelectNumberOfClasses from '../components/SelectNumberOfClasses.vue'
 import SelectColorSchema from '../components/SelectColorSchema.vue'
 import ApplyButton from '../components/ApplyButton.vue'
-import AccordionItem from '@/shared/components/ui/AccordionItem.vue'
 import SelectProperty from '@/shared/components/ui/SelectProperty.vue'
 
 import { useDataDrivenColoringStore } from '../stores/dataDrivenColoring.js'
@@ -36,13 +35,11 @@ watch(
 </script>
 
 <template>
-  <AccordionItem title="Spatial Distribution" id="dataDrivenColoring">
-    <SelectProperty @select="handleSelection" class="p-1 mb-1" />
-    <SelectClassification v-if="dataDriven.dataType == 'number'" class="p-1 mb-1" />
-    <SelectNumberOfClasses v-if="dataDriven.dataType == 'number'" class="p-1 mb-1" />
-    <SelectColorSchema />
-    <ApplyButton />
-  </AccordionItem>
+  <SelectProperty @select="handleSelection" class="p-1 mb-1" />
+  <SelectClassification v-if="dataDriven.dataType == 'number'" class="p-1 mb-1" />
+  <SelectNumberOfClasses v-if="dataDriven.dataType == 'number'" class="p-1 mb-1" />
+  <SelectColorSchema />
+  <ApplyButton />
 </template>
 
 <style></style>

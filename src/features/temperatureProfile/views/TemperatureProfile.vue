@@ -4,7 +4,6 @@ import Card from '@/shared/components/ui/Card.vue'
 import TabSwitcherButtonGroup from '@/shared/components/ui/TabSwitcherButtonGroup.vue'
 import AboutBootstrappingCardBody from '../components/AboutBootstrappingCardBody.vue'
 import TemperatureProfilePopupContent from '../components/TemperatureProfilePopupContent.vue'
-import AccordionItem from '@/shared/components/ui/AccordionItem.vue'
 import PointDrawToolsButtonGroup from '../components/PointDrawToolsButtonGroup.vue'
 import GlobalDataFormCheck from '../components/GlobalDataFormCheck.vue'
 import ParameterTable from '../components/ParameterTable.vue'
@@ -96,43 +95,38 @@ watch(
 </script>
 
 <template>
-  <AccordionItem
-    id="analysis-temperature-profile-accordion-item"
-    title="Bootstrap Subsurface Temperature"
-  >
-    <TabSwitcherButtonGroup
-      :id="'temperature-profile'"
-      :aria-label="'Tab switcher for temperature profile tool'"
-      @update:selected="handleTabSwitcher"
-    />
+  <TabSwitcherButtonGroup
+    :id="'temperature-profile'"
+    :aria-label="'Tab switcher for temperature profile tool'"
+    @update:selected="handleTabSwitcher"
+  />
 
-    <div v-if="tempProfile.selectedTab === 'settings'">
-      <Card :id="'temp-profile-settings'" :title="'Calculation Setup'">
-        <Card>
-          <PointDrawToolsButtonGroup @point-deleted="handleDeletedPoint" />
-        </Card>
-        <Card>
-          <GlobalDataFormCheck />
-        </Card>
+  <div v-if="tempProfile.selectedTab === 'settings'">
+    <Card :id="'temp-profile-settings'" :title="'Calculation Setup'">
+      <Card>
+        <PointDrawToolsButtonGroup @point-deleted="handleDeletedPoint" />
       </Card>
-      <Card v-if="tempProfile.geoPoint" :id="parameterTable" :title="'Parameter Table'">
-        <ParameterTable />
+      <Card>
+        <GlobalDataFormCheck />
       </Card>
-      <RunCalculationBtn @run-calculation="handleRunCalculation" />
-    </div>
-
-    <Card
-      v-if="tempProfile.selectedTab === 'info'"
-      :id="aboutBootstrapping"
-      :title="'About Bootstraping'"
-    >
-      <AboutBootstrappingCardBody />
     </Card>
+    <Card v-if="tempProfile.geoPoint" :id="parameterTable" :title="'Parameter Table'">
+      <ParameterTable />
+    </Card>
+    <RunCalculationBtn @run-calculation="handleRunCalculation" />
+  </div>
 
-    <div id="tempprofilepopupcard" v-if="tempProfile.hasPopup">
-      <TemperatureProfilePopupContent :has-popup="tempProfile.hasPopup" />
-    </div>
-  </AccordionItem>
+  <Card
+    v-if="tempProfile.selectedTab === 'info'"
+    :id="aboutBootstrapping"
+    :title="'About Bootstraping'"
+  >
+    <AboutBootstrappingCardBody />
+  </Card>
+
+  <div id="tempprofilepopupcard" v-if="tempProfile.hasPopup">
+    <TemperatureProfilePopupContent :has-popup="tempProfile.hasPopup" />
+  </div>
 </template>
 
 <style></style>

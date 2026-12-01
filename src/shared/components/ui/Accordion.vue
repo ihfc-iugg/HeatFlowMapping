@@ -8,7 +8,7 @@ const props = defineProps({
 })
 </script>
 <template>
-  <div class="accordion accordion-flush" :id="props.accordionId">
+  <div class="accordion" :id="props.accordionId">
     <slot />
   </div>
 </template>
