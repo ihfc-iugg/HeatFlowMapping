@@ -33,7 +33,7 @@ export function useBootstrapping() {
    * @param {number} q0 mW/m^2 10^-3
    */
   function bootstrapping(layers, t0, q0) {
-    const CRUST_LAYER_TYPES = new Set(['upper_crust', 'middle_crust', 'lower_crust'])
+    const CRUST_LAYER_TYPES = new Set(['UPPER_CRUST', 'MIDDLE_CRUST', 'LOWER_CRUST'])
     const crustLayers = layers.filter((l) => CRUST_LAYER_TYPES.has(l.layerType))
     if (crustLayers.length === 0) return layers
 
@@ -57,8 +57,6 @@ export function useBootstrapping() {
         next.qTop = l.qBot
       }
     }
-
-    console.log(layers)
     return layers
   }
   // function bootstrapping(layers, t0, q0) {
