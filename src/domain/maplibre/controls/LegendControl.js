@@ -1,4 +1,4 @@
-import { Map, IControl } from 'maplibre-gl'
+import { Map } from 'maplibre-gl'
 import listSVG from '@/shared/assets/icons/list-ul.svg?raw'
 
 /**

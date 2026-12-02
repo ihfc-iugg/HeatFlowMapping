@@ -1,5 +1,3 @@
-import { IControl } from 'maplibre-gl'
-
 export function createControlRegistry(map) {
   if (!map) throw new Error('no arguments')
 

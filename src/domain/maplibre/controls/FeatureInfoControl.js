@@ -1,4 +1,4 @@
-import { Map, IControl, Popup } from 'maplibre-gl'
+import { Map, Popup } from 'maplibre-gl'
 import clickInfoSVG from '@/shared/assets/icons/click_infochatgpt_orig.svg?raw'
 
 /**

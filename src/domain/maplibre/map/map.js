@@ -1,4 +1,4 @@
-import { Map, Popup } from 'maplibre-gl'
+import { Map } from 'maplibre-gl'
 
 /**
  *
