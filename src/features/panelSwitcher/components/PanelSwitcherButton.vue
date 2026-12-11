@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, computed, watch } from 'vue'
+import { defineProps, computed } from 'vue'
 import { usePanelSwitcherStore } from '@/shared/stores/panelSwitcher'
 import { useAttributeFilterStore } from '@/shared/stores/attributeFilter'
 import { useSpatialFilterStore } from '@/shared/stores/spatialFilter'
@@ -18,13 +18,6 @@ const spatialFilter = useSpatialFilterStore()
 const activeFilter = computed(() => {
   return Object.keys(attributeFilter.container).length + Object.keys(spatialFilter.container).length
 })
-
-watch(activeFilter, (newValue) => {
-  console.log('count attribute filter')
-  console.log(Object.keys(attributeFilter.container).length)
-  console.log('count spatial filter')
-  console.log(Object.keys(spatialFilter.container).length)
-})
 </script>
 
 <template>
@@ -39,6 +32,7 @@ watch(activeFilter, (newValue) => {
     data-bs-target="#mainSideCard"
     aria-controls="mainSideCard"
   />
+
   <label class="btn text-light" :for="panel.id">
     <div class="row d-grid justify-content-md-center">
       <component :is="panel.svg" />
@@ -51,9 +45,10 @@ watch(activeFilter, (newValue) => {
       class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
     >
       {{ activeFilter }}
-      <!-- <span class="visually-hidden">unread messages</span> -->
     </span>
   </label>
+
+  <!-- </RouterLink> -->
 
   <!-- test -->
 
